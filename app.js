@@ -10,19 +10,19 @@ const PRODUCTS = {
     blurb: "For the Sur-Ron Ultra Bee front plate.",
     outline: "M62 22 Q150 4 238 22 L272 92 L252 238 L212 316 Q150 334 88 316 L48 238 L28 92 Z",
     cut: "M108 250 L192 250 L178 298 Q150 306 122 298 Z",
-    numberY: 188, numberSize: 118, logoY: 224,
+    numberY: 208, numberSize: 126, logoY: 66, stripeY: 80,
   },
   odi: {
     name: "ODI plate decal",
     blurb: "For the ODI front number plate.",
     outline: "M40 40 Q150 8 260 40 Q286 52 282 90 L262 228 Q252 268 214 290 Q150 326 86 290 Q48 268 38 228 L18 90 Q14 52 40 40 Z",
-    numberY: 206, numberSize: 138, logoY: 262,
+    numberY: 232, numberSize: 138, logoY: 76, stripeY: 92,
   },
   motocutz: {
     name: "MotoCutz plate decal",
     blurb: "For the MotoCutz front number plate.",
     outline: "M54 20 L246 20 L280 68 L262 128 L282 152 L238 290 L190 322 L110 322 L62 290 L18 152 L38 128 L20 68 Z",
-    numberY: 206, numberSize: 138, logoY: 264,
+    numberY: 232, numberSize: 138, logoY: 62, stripeY: 80,
   },
 };
 
@@ -68,7 +68,7 @@ function plateSVG(key, o) {
     </defs>
     <g clip-path="url(#${id}c)">
       <rect width="300" height="340" fill="${base}"/>
-      <path d="M-10 118 L310 34 L310 62 L-10 146 Z M-10 156 L310 72 L310 82 L-10 166 Z" fill="${ink}" opacity=".35"/>
+      <rect x="0" y="${p.stripeY}" width="300" height="8" fill="${ink}"/>
       <path d="M-10 312 L310 228 L310 360 L-10 360 Z" fill="#000" opacity=".22"/>
       ${o.laminate === "Clear" ? "" : `<g class="holo"><rect x="-300" y="-340" width="900" height="1020" fill="url(#${id}h)"/></g>`}
       <text class="plate-num" x="146" y="${p.numberY}" font-size="${size}" text-anchor="middle" fill="${ink}" stroke="#141118" stroke-width="7" paint-order="stroke">${esc(number)}</text>
@@ -88,10 +88,16 @@ const samples = {
 $("#products").innerHTML = Object.entries(PRODUCTS).map(([key, p]) => `
   <li><a href="#plate-${key}">
     <span class="art">${plateSVG(key, samples[key])}</span>
-    <span class="meta"><span class="title">${p.name}</span><span class="cost">${money(SHOP.prices[key])}</span></span>
-    <span class="blurb">${p.blurb}</span>
-    <span class="go">Customize it</span>
+    <span class="kind">Plate decal</span>
+    <span class="title">${p.name}</span>
+    <span class="row"><span class="cost">${money(SHOP.prices[key])}</span><span class="go">Customize &rarr;</span></span>
   </a></li>`).join("");
+$("#lineup").innerHTML = Object.keys(PRODUCTS).map((key) => plateSVG(key, samples[key])).join("");
+const contacts = [
+  SHOP.phone && `<a href="sms:${esc(SHOP.phone)}">Text ${esc(SHOP.phone)}</a>`,
+  SHOP.email && `<a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>`,
+].filter(Boolean);
+if (contacts.length) $("#contact-ways").innerHTML = contacts.join("<br>");
 document.title = `${SHOP.name} | Custom e-bike number plate decals`;
 
 /* ---------- product page ---------- */
@@ -199,7 +205,9 @@ function save() {
   render();
 }
 function render() {
-  $("#count").textContent = cart.reduce((n, i) => n + i.qty, 0);
+  const items = cart.reduce((n, i) => n + i.qty, 0);
+  $("#count").textContent = items;
+  $("#open-cart").setAttribute("aria-label", `Cart, ${items} item${items === 1 ? "" : "s"}`);
   $("#empty").hidden = cart.length > 0;
   $("#checkout").hidden = cart.length === 0;
   $("#total").textContent = money(total());

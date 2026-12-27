@@ -19,11 +19,11 @@ Apple Cash is for personal payments only and its terms do not allow business sal
 
 ## Still needed from Noah
 
-- His logo sheet and photos of real decals (the plates on the site are drawn mockups).
+- His logo sheet, and more photos of real decals (the plate previews are drawn mockups).
 - Shipping price, and whether holographic costs more.
 - The real outline of each plate, to tighten up the previews (`PRODUCTS` in `app.js`).
 
-Fonts (Anybody, Barlow) are self-hosted under the SIL Open Font License. Illustrations are original.
+Layout follows southbeachscents.com, as Noah asked. Fonts (Oswald, DM Sans, Anybody) are self-hosted under the SIL Open Font License. Illustrations are original.
 
 `assets/logo.webp` is the logo supplied for the shop. It closely follows the GTA VI logo, which belongs to
 Take-Two / Rockstar, so it carries a takedown risk. Swap that file to change it.
