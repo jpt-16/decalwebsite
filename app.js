@@ -8,9 +8,9 @@ const PRODUCTS = {
   ultrabee: {
     name: "Ultra Bee plate decal",
     blurb: "For the Sur-Ron Ultra Bee front plate.",
-    outline: "M31 43 L73 53 L146 68 L212 56 L268 44 L293 148 L258 215 L247 239 L241 264 L237 270 L231 270 L224 265 L219 265 L147 297 L79 264 L74 264 L66 269 L61 268 L58 264 L51 237 L46 224 L7 147 L18 99 L19 99 L19 93 Z",
-    numberY: 228, numberSize: 126, logoY: 88, stripeY: 96,
-    photo: "assets/decal-black.webp", size: [855, 760], photoAlt: "Black Ultra Bee plate decal with a white stripe and a large number 1",
+    outline: "M69 74 L120 94 L154 95 L155 97 L155 118 L156 120 L159 119 L159 97 L161 95 L194 94 L243 74 L246 74 L248 76 L268 111 L278 123 L292 133 L294 138 L294 140 L281 155 L236 210 L236 214 L237 217 L248 241 L250 243 L254 242 L273 224 L275 224 L272 241 L270 245 L251 265 L249 265 L248 259 L240 231 L228 205 L225 203 L223 203 L178 220 L163 222 L146 222 L136 221 L89 204 L86 206 L84 210 L71 237 L60 265 L58 265 L42 240 L42 221 L48 215 L50 211 L50 204 L47 196 L41 190 L37 187 L14 182 L7 170 L6 166 L10 151 L12 146 L42 115 L67 75 Z",
+    numberY: 188, numberSize: 80, logoY: 209,
+    photo: "assets/ultrabee.webp", size: [963, 643], photoAlt: "Black Ultra Bee plate decal template reading Design your own, with the Dirt Surfers name",
   },
   odi: {
     name: "ODI plate decal",
@@ -22,9 +22,9 @@ const PRODUCTS = {
   motocutz: {
     name: "MotoCutz plate decal",
     blurb: "For the MotoCutz front number plate.",
-    outline: "M69 74 L120 94 L154 95 L155 97 L155 118 L156 120 L159 119 L159 97 L161 95 L194 94 L243 74 L246 74 L248 76 L268 111 L278 123 L292 133 L294 138 L294 140 L281 155 L236 210 L236 214 L237 217 L248 241 L250 243 L254 242 L273 224 L275 224 L272 241 L270 245 L251 265 L249 265 L248 259 L240 231 L228 205 L225 203 L223 203 L178 220 L163 222 L146 222 L136 221 L89 204 L86 206 L84 210 L71 237 L60 265 L58 265 L42 240 L42 221 L48 215 L50 211 L50 204 L47 196 L41 190 L37 187 L14 182 L7 170 L6 166 L10 151 L12 146 L42 115 L67 75 Z",
-    numberY: 188, numberSize: 80, logoY: 209,
-    photo: "assets/motocutz.webp", size: [963, 643], photoAlt: "Black MotoCutz plate decal template reading Design your own, with the Dirt Surfers name",
+    outline: "M31 43 L73 53 L146 68 L212 56 L268 44 L293 148 L258 215 L247 239 L241 264 L237 270 L231 270 L224 265 L219 265 L147 297 L79 264 L74 264 L66 269 L61 268 L58 264 L51 237 L46 224 L7 147 L18 99 L19 99 L19 93 Z",
+    numberY: 228, numberSize: 126, logoY: 88, stripeY: 96,
+    photo: "assets/decal-black.webp", size: [855, 760], photoAlt: "Black MotoCutz plate decal with a white stripe and a large number 1",
   },
 };
 
