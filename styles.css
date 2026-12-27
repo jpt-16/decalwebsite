@@ -123,7 +123,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .qty { display: flex; align-items: center; gap: 12px; }
 .qty button:not(.link) { width: 36px; height: 36px; border: 1px solid #d6d6e0; border-radius: 0; background: #fff; color: var(--ink); font-size: 1.2rem; cursor: pointer; }
 .total { display: flex; justify-content: space-between; font-size: 1.3rem; margin: 16px 0 0; }
-.send, #pay { display: grid; gap: 14px; margin-top: 22px; padding-right: 5px; }
+.send { display: grid; gap: 14px; margin-top: 22px; padding-right: 5px; }
 #status { font-weight: 600; }
 #summary { font-size: .9rem; margin-top: 12px; }
 
@@ -261,3 +261,6 @@ details p { margin: 0; padding: 14px 16px 18px; border-top: var(--line); }
 .ticker :focus-visible, .top :focus-visible, .slider :focus-visible, .night :focus-visible { outline-color: #ffd600; }
 @media (max-width: 560px) { html { scroll-padding-top: 130px; } }
 @media (max-height: 500px) { .top { position: static; } html { scroll-padding-top: 0; } }
+.trap { position: absolute; left: -999em; }
+#done { font-size: 1.15rem; font-weight: 700; }
+.btn:disabled { opacity: .6; cursor: wait; }

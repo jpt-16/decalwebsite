@@ -8,14 +8,11 @@ Static website for Noah's custom e-bike number plate decals. No build step.
 
 ## Before it goes live
 
-Edit `config.js`:
+Edit `config.js` to change the order email or prices.
 
-- `phone` and/or `email`: where orders are sent. Until one is set, customers can only copy the order text.
-- `payLinks`: one payment link per product. Stripe Payment Links accept Apple Pay and pay out to a bank account
-  (the account holder must be an adult). Let customers change the quantity on each link.
-- `prices`: change here if prices change.
-
-Apple Cash is for personal payments only and its terms do not allow business sales, so it is not offered.
+Orders are emailed through [FormSubmit](https://formsubmit.co). The first order sent to a new address makes
+FormSubmit email that address an activation link. **Noah has to click it**, or no orders arrive. The website takes
+no payment: Noah contacts each customer about shipping and payment.
 
 ## Privacy and terms
 

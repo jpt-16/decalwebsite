@@ -222,7 +222,7 @@ function render() {
       <span class="line-cost">${money(SHOP.prices[i.product] * i.qty)}</span>
     </li>`).join("");
   $("#status").textContent = "";
-  $("#pay").innerHTML = "";
+  $("#done").hidden = true;
   $("#summary").hidden = true;
 }
 $("#lines").addEventListener("click", (e) => {
@@ -245,45 +245,62 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 }
 
 /* ---------- sending the order ---------- */
-const ways = [
-  SHOP.phone && ["sms", "Text my order"],
-  SHOP.email && ["mail", "Email my order"],
-  ["copy", "Copy my order"],
-].filter(Boolean);
-$("#send").innerHTML = ways.map(([v, label], n) => `<button type="submit" class="btn btn-wide${n ? " btn-alt" : ""}" value="${v}">${label}</button>`).join("");
+// FormSubmit emails the order to SHOP.email, so there is no server to run.
+const checkout = $("#checkout"), contact = $("#c-contact"), sendButton = $("#send");
+const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const isPhone = (v) => /^[\d\s()+.-]+$/.test(v) && v.replace(/\D/g, "").length >= 10;
+contact.addEventListener("input", () => contact.removeAttribute("aria-invalid"));
 
-$("#checkout").addEventListener("submit", async (e) => {
+checkout.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const how = e.submitter?.value ?? ways[0][0];
-  const c = Object.fromEntries(new FormData(e.target));
-  const text = [
-    `New order for ${SHOP.name}`,
-    ...cart.map((i) => `${i.qty} x ${PRODUCTS[i.product].name} (${money(SHOP.prices[i.product])} each): ${describe(i)}`),
-    `Subtotal: ${money(total())} + shipping`,
-    `Name: ${c.name}`, `Contact: ${c.contact}`, `Ship to: ${c.address}`,
-  ].join("\n");
-  const status = $("#status");
-  $("#summary").value = text;
-  if (how === "sms") {
-    location.href = `sms:${SHOP.phone}?&body=${encodeURIComponent(text)}`;
-    status.textContent = "Your messages app should open. Press send to place the order.";
-  } else if (how === "mail") {
-    location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent("Decal order from " + c.name)}&body=${encodeURIComponent(text)}`;
-    status.textContent = "Your email app should open. Press send to place the order.";
-  } else {
-    $("#summary").hidden = false;
-    try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = "Order copied. Paste it into a message to Noah to place it.";
-    } catch {
-      $("#summary").select();
-      status.textContent = "Copy the text below and send it to Noah to place your order.";
-    }
+  const c = Object.fromEntries(new FormData(checkout));
+  const reach = c.contact.trim();
+  if (!isEmail(reach) && !isPhone(reach)) {
+    contact.setAttribute("aria-invalid", "true");
+    return contact.focus();
   }
-  const links = [...new Set(cart.map((i) => i.product))].filter((k) => SHOP.payLinks[k]?.startsWith("https://"));
-  $("#pay").innerHTML = links.length
-    ? links.map((k) => `<a class="btn btn-wide" href="${esc(SHOP.payLinks[k])}" target="_blank" rel="noopener">Pay for ${PRODUCTS[k].name} (${cart.filter((i) => i.product === k).reduce((n, i) => n + i.qty, 0)})</a>`).join("")
-    : `<p class="fine">No payment yet. Noah will confirm shipping and send you a payment request.</p>`;
+  const order = cart.map((i) => `${i.qty} x ${PRODUCTS[i.product].name} (${money(SHOP.prices[i.product])} each): ${describe(i)}`).join("\n");
+  const status = $("#status");
+  status.textContent = "";
+  $("#summary").hidden = true;
+  sendButton.disabled = true;
+  sendButton.textContent = "Sending...";
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${SHOP.email}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({
+        _subject: `New decal order from ${c.name}`,
+        _template: "table",
+        _captcha: "false",
+        _honey: c._honey,
+        ...(isEmail(reach) && { _replyto: reach }),
+        Name: c.name,
+        "Phone or email": reach,
+        "Shipping address": c.address || "Not given yet",
+        Order: order,
+        Subtotal: `${money(total())} + shipping`,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok || String(data.success) !== "true") throw new Error(data.message);
+    cart = [];
+    save();
+    checkout.reset();
+    $("#empty").hidden = true;
+    $("#done").hidden = false;
+    $("#done").textContent = `Order sent. Noah will contact you at ${reach} about shipping and payment.`;
+    $("#done").focus();
+  } catch {
+    // keep the cart, and give another way to get the order to Noah
+    $("#summary").value = `${order}\nName: ${c.name}\nContact: ${reach}\nShip to: ${c.address}`;
+    $("#summary").hidden = false;
+    status.innerHTML = `Your order did not send. Try again, or email the text below to <a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>.`;
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "Send my order";
+  }
 });
 
 render();
