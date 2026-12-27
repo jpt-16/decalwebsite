@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Miami Decals | Custom e-bike number plate decals</title>
   <meta name="description" content="Handmade custom number plate decals for Ultra Bee, ODI and MotoCutz plates. Your number, your colors, holographic or clear laminate.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0b0b10">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="preload" href="assets/fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,7 +13,10 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <p class="announce">Custom e-bike number plate decals for Ultra Bee, ODI and MotoCutz plates</p>
+  <div class="ticker">
+    <div class="ticker-run"><p>Custom e-bike number plate decals for Ultra Bee, ODI and MotoCutz plates. Your number, your colors, holographic or clear.</p></div>
+    <p class="ticker-contact" id="ticker-contact"></p>
+  </div>
 
   <header class="top">
     <a class="brand" href="#home"><img src="assets/logo.webp" alt="Miami Decals" width="900" height="675"></a>
@@ -30,64 +33,114 @@
 
   <main id="main">
     <div id="home-view">
-      <section class="hero" id="home">
-        <img class="palms" src="assets/palms.svg" alt="" width="760" height="640">
-        <div class="wrap hero-grid">
-          <div>
-            <p class="eyebrow">Miami Decals, handmade</p>
-            <h1>Make your <span>bike pop</span></h1>
-            <p class="lead">Custom number plate decals. Pick your number, your colors and your laminate, and I cut it for you.</p>
-            <div class="actions">
-              <a class="btn" href="#shop">Shop all plates</a>
-              <a class="btn btn-alt" href="#plate-ultrabee">Start designing</a>
+      <section class="slider" id="home" aria-roledescription="carousel" aria-label="Featured">
+        <div class="slides">
+          <div class="slide s1 on" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <div class="wrap slide-grid">
+              <div class="slide-text">
+                <p class="kicker">Welcome to Miami Decals</p>
+                <h1 class="headline">Make your bike pop</h1>
+                <p class="sub">Custom number plate decals, made by hand.</p>
+                <a class="btn" href="#shop">Shop all plates</a>
+              </div>
+              <img class="slide-art decal-black" src="assets/decal-black.webp" alt="Black number plate decal with a white number 1 and TG Built across the top" width="855" height="760" fetchpriority="high">
             </div>
           </div>
-          <img class="hero-decal" src="assets/decal-black.webp" alt="Black number plate decal with a white stripe, a large white number 1 and TG Built across the top" width="855" height="760" fetchpriority="high">
+          <div class="slide s2" role="group" aria-roledescription="slide" aria-label="2 of 3" inert>
+            <div class="wrap slide-grid">
+              <div class="slide-text">
+                <p class="kicker">Holographic or clear</p>
+                <h2 class="headline">Catch every light</h2>
+                <p class="sub">Pick the laminate that finishes your plate.</p>
+                <a class="btn" href="#plate-ultrabee">Start designing</a>
+              </div>
+              <img class="slide-art decal-holo" src="assets/decal-holo.webp" alt="Holographic number plate decal reading 07 on a black front plate" width="800" height="660">
+            </div>
+          </div>
+          <div class="slide s3" role="group" aria-roledescription="slide" aria-label="3 of 3" inert>
+            <div class="wrap slide-grid">
+              <div class="slide-text">
+                <p class="kicker">Ultra Bee, ODI and MotoCutz</p>
+                <h2 class="headline">Your number, your colors</h2>
+                <p class="sub">Type it in and see it on the plate before you order.</p>
+                <a class="btn" href="#plate-odi">Design an ODI plate</a>
+              </div>
+              <img class="slide-art odi" src="assets/odi.webp" alt="Black plate decal with a white number 99" width="759" height="675">
+            </div>
+          </div>
+        </div>
+        <button type="button" class="arrow prev" aria-label="Previous slide">&#8249;</button>
+        <button type="button" class="arrow next" aria-label="Next slide">&#8250;</button>
+        <div class="controls"><div class="dots"></div><button type="button" id="pause" aria-pressed="false">Pause motion</button></div>
+      </section>
+
+      <dl class="factbox" data-reveal="up">
+        <div><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 4h10l2 6-3 10H8L5 10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><dt data-count="3">3</dt><dd>Plate styles</dd></div>
+        <div><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><dt data-count="2">2</dt><dd>Laminate choices</dd></div>
+        <div><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6M5 5a2 2 0 1 0 .1 0M5 17a2 2 0 1 0 .1 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><dt data-count="100%">100%</dt><dd>Made by Noah</dd></div>
+        <div><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 3v18M17 7.5C16 6 14.5 5.500 12 5.5c-3 0-5 1.200-5 3.200 0 4.800 10 2.200 10 6.600 0 2-2 3.200-5 3.200-2.500 0-4.200-.700-5.200-2.200" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><dt data-count="$14.99">$14.99</dt><dd>Starting price</dd></div>
+      </dl>
+
+      <section class="about wrap" id="about" aria-labelledby="about-h">
+        <img class="round" data-reveal="left" src="assets/decal-holo.webp" alt="" width="800" height="660" loading="lazy">
+        <div data-reveal="right">
+          <p class="eyebrow orange">About the shop</p>
+          <h2 id="about-h">Hey, I'm Noah. I make every decal.</h2>
+          <p>I started this to grow the e-bike community by making people's bikes pop. No warehouse and no reselling: you pick how it looks, and I make that one on vinyl sticker paper with a Cricut Explore 4.</p>
+          <a class="btn" href="#shop">Shop all plates</a>
         </div>
       </section>
 
-      <dl class="stats wrap">
-        <div><dt>3</dt><dd>Plate styles</dd></div>
-        <div><dt>From $14.99</dt><dd>Per decal</dd></div>
-        <div><dt>Holo or clear</dt><dd>Laminate</dd></div>
-      </dl>
+      <section class="faq" aria-labelledby="faq-h">
+        <div class="wrap faq-grid">
+          <div data-reveal="left">
+            <p class="eyebrow blue">Frequently asked questions</p>
+            <h2 id="faq-h">Ask before you ride</h2>
+            <details name="faq" open><summary>How do I order?</summary><p>Pick your plate, type your number, logos and colors, add it to your cart, then send the order by text or email, or copy it.</p></details>
+            <details name="faq"><summary>What can I change?</summary><p>Your number, the logos, the base color, the number color and the laminate. There is a notes box for anything else.</p></details>
+            <details name="faq"><summary>Holographic or clear laminate?</summary><p>Holographic shifts color as light moves across it. Clear keeps your colors as you picked them.</p></details>
+            <details name="faq"><summary>How do I pay?</summary><p>Noah confirms your order and shipping cost first, then tells you how to pay.</p></details>
+            <details name="faq"><summary>How is it shipped?</summary><p>In a bubble mailer.</p></details>
+            <details name="faq"><summary>What if it arrives damaged?</summary><p>Send a photo within 14 days of delivery for a replacement or refund. The <a href="terms.html">terms of use</a> have the details.</p></details>
+          </div>
+          <img data-reveal="right" src="assets/odi.webp" alt="" width="759" height="675" loading="lazy">
+        </div>
+      </section>
 
-      <section class="section wrap" id="shop" aria-labelledby="shop-h">
+      <section class="section wrap" data-reveal="up" id="shop" aria-labelledby="shop-h">
         <p class="eyebrow blue">The lineup</p>
         <h2 id="shop-h">Pick your plate</h2>
         <ul class="products" id="products"></ul>
       </section>
 
-      <section class="story" id="about" aria-labelledby="about-h">
-        <p class="watermark" aria-hidden="true">Miami</p>
-        <div class="wrap story-grid">
-          <figure class="frame">
-            <img src="assets/decal-holo.webp" alt="A holographic number plate decal reading 07, with rider name and sponsor logos, fitted to a black front plate" width="800" height="660" loading="lazy">
-            <figcaption>Holographic laminate, fresh off the cutter</figcaption>
-          </figure>
-          <div>
-            <p class="eyebrow orange">About the shop</p>
-            <h2 id="about-h">Hey, I'm Noah. I make every decal.</h2>
-            <p>I started this to grow the e-bike community by making people's bikes pop. No warehouse and no reselling: you pick how it looks, and I make that one.</p>
-            <dl class="rows">
-              <div><dt class="orange">Custom</dt><dd>Your number, logos, base color and number color.</dd></div>
-              <div><dt class="pink">Cut by me</dt><dd>Vinyl sticker paper, cut on a Cricut Explore 4.</dd></div>
-              <div><dt class="blue">Shipped</dt><dd>Sent to you in a bubble mailer.</dd></div>
-            </dl>
-            <a class="btn btn-alt" href="#shop">Shop all plates</a>
-          </div>
-        </div>
+      <section class="fits" aria-labelledby="fits-h">
+        <h2 id="fits-h">Plates we fit</h2>
+        <div class="fits-run" aria-hidden="true"><div><span>Sur-Ron Ultra Bee</span><span>ODI</span><span>MotoCutz</span><span>Sur-Ron Ultra Bee</span><span>ODI</span><span>MotoCutz</span><span>Sur-Ron Ultra Bee</span><span>ODI</span><span>MotoCutz</span></div><div><span>Sur-Ron Ultra Bee</span><span>ODI</span><span>MotoCutz</span><span>Sur-Ron Ultra Bee</span><span>ODI</span><span>MotoCutz</span><span>Sur-Ron Ultra Bee</span><span>ODI</span><span>MotoCutz</span></div></div>
+        <p class="sr">Sur-Ron Ultra Bee, ODI and MotoCutz</p>
       </section>
 
-      <section class="section wrap" aria-labelledby="made-h">
-        <p class="eyebrow blue">How it works</p>
-        <h2 id="made-h">From your screen to your bike</h2>
-        <ol class="steps">
+      <section class="night" aria-labelledby="made-h">
+        <div class="wrap">
+          <p class="eyebrow">How it works</p>
+          <h2 id="made-h">From your screen to your bike</h2>
+        <ol class="steps" data-reveal="up">
           <li><b>1</b><h3>You design it</h3><p>Type your number, logos and colors, then choose holographic or clear laminate.</p></li>
           <li><b>2</b><h3>I make it</h3><p>Printed, laminated and cut to the plate you picked.</p></li>
           <li><b>3</b><h3>It ships</h3><p>Your decal goes out in a bubble mailer.</p></li>
         </ol>
+        </div>
       </section>
+
+      <section class="section wrap gallery" aria-labelledby="gal-h">
+        <h2 id="gal-h">Plates up close</h2>
+        <ul data-reveal="up">
+          <li><img src="assets/decal-holo.webp" alt="Holographic 07 plate decal" width="800" height="660" loading="lazy"></li>
+          <li><img src="assets/decal-black.webp" alt="Black plate decal with a white number 1" width="855" height="760" loading="lazy"></li>
+          <li><img src="assets/odi.webp" alt="Black plate decal with a white number 99" width="759" height="675" loading="lazy"></li>
+        </ul>
+      </section>
+
+      <section class="shout"><p data-reveal="up">Your number. Your colors. Your bike.</p></section>
     </div>
 
     <section id="product-view" class="product" hidden aria-labelledby="p-name">
@@ -176,5 +229,6 @@
 
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="motion.js" defer></script>
 </body>
 </html>

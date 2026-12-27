@@ -29,7 +29,7 @@ if you add analytics, a form service or a checkout.
 - Shipping price, and whether holographic costs more.
 - The real outline of each plate, to tighten up the previews (`PRODUCTS` in `app.js`).
 
-Layout follows southbeachscents.com, as Noah asked. Fonts (Oswald, DM Sans, Anybody) are self-hosted under the SIL Open Font License. Illustrations are original.
+The home page layout and animations follow miamidesignz.com, in Miami Decals colors (`motion.js` runs the slideshow and scroll effects).
 
 `assets/logo.webp` is the logo supplied for the shop. It closely follows the GTA VI logo, which belongs to
 Take-Two / Rockstar, so it carries a takedown risk. Swap that file to change it.
