@@ -29,7 +29,6 @@
   slider.querySelector(".next").addEventListener("click", () => { show(at + 1); play(); });
   pause.addEventListener("click", () => {
     const paused = document.body.classList.toggle("paused");
-    pause.setAttribute("aria-pressed", String(paused));
     pause.textContent = paused ? "Play motion" : "Pause motion";
     play();
   });

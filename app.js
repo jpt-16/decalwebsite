@@ -55,7 +55,7 @@ function plateSVG(key, o) {
   const fit = logo.length > 14 ? `textLength="170" lengthAdjust="spacingAndGlyphs"` : "";
   const size = number.length > 2 ? p.numberSize * 0.76 : p.numberSize;
   const shape = p.outline;
-  return `<svg viewBox="0 0 300 340" role="img" aria-label="${esc(p.name)} preview: number ${esc(number)}">
+  return `<svg viewBox="0 0 300 340" role="img" aria-label="${esc(`${p.name} preview: number ${number}, ${o.base || "black"} base, ${o.ink || "white"} number, ${o.laminate || "Holographic"} laminate${o.logo ? ", logos " + o.logo : ""}`)}">
     <defs>
       <clipPath id="${id}c"><path d="${shape}"/></clipPath>
       <linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="1" spreadMethod="reflect">
@@ -169,11 +169,13 @@ function route() {
       form.querySelectorAll("[aria-invalid]").forEach((i) => i.removeAttribute("aria-invalid"));
     }
     $("#p-name").textContent = PRODUCTS[key].name;
+    document.title = `${PRODUCTS[key].name} | ${SHOP.name}`;
     $("#p-price").textContent = money(SHOP.prices[key]);
     draw();
     scrollTo({ top: 0, behavior: "instant" });
     $("#p-name").focus({ preventScroll: true });
   } else if (wasProduct && location.hash) {
+    document.title = `${SHOP.name} | Custom e-bike number plate decals`;
     document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
   }
 }
@@ -211,10 +213,10 @@ function render() {
         <b>${PRODUCTS[i.product].name}</b>
         <p>${esc(describe(i))}</p>
         <div class="qty">
-          <button type="button" data-n="${n}" data-d="-1" aria-label="One fewer">−</button>
+          <button type="button" data-n="${n}" data-d="-1" aria-label="One fewer ${PRODUCTS[i.product].name}">−</button>
           <span>${i.qty}</span>
-          <button type="button" data-n="${n}" data-d="1" aria-label="One more">+</button>
-          <button type="button" class="link" data-n="${n}" data-d="0">Remove</button>
+          <button type="button" data-n="${n}" data-d="1" aria-label="One more ${PRODUCTS[i.product].name}">+</button>
+          <button type="button" class="link" data-n="${n}" data-d="0" aria-label="Remove ${PRODUCTS[i.product].name}">Remove</button>
         </div>
       </div>
       <span class="line-cost">${money(SHOP.prices[i.product] * i.qty)}</span>
@@ -230,6 +232,8 @@ $("#lines").addEventListener("click", (e) => {
   cart[n].qty = d ? Math.min(20, cart[n].qty + d) : 0;
   if (cart[n].qty < 1) cart.splice(n, 1);
   save();
+  const next = $(`#lines button[data-n="${n}"][data-d="${d}"]`) || $("#lines button") || $("#close-cart");
+  next.focus();
 });
 
 function openCart() { if (!dialog.open) dialog.showModal(); }

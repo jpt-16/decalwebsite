@@ -13,10 +13,10 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="ticker">
+  <aside class="ticker" aria-label="Announcement">
     <div class="ticker-run"><p>Custom e-bike number plate decals for Ultra Bee, ODI and MotoCutz plates. Your number, your colors, holographic or clear.</p></div>
     <p class="ticker-contact" id="ticker-contact"></p>
-  </div>
+  </aside>
 
   <header class="top">
     <a class="brand" href="#home"><img src="assets/logo.webp" alt="Miami Decals" width="900" height="675"></a>
@@ -71,7 +71,7 @@
         </div>
         <button type="button" class="arrow prev" aria-label="Previous slide">&#8249;</button>
         <button type="button" class="arrow next" aria-label="Next slide">&#8250;</button>
-        <div class="controls"><div class="dots"></div><button type="button" id="pause" aria-pressed="false">Pause motion</button></div>
+        <div class="controls"><div class="dots"></div><button type="button" id="pause">Pause motion</button></div>
       </section>
 
       <dl class="factbox" data-reveal="up">
@@ -166,13 +166,13 @@
           <label for="f-base">Base color</label>
           <input id="f-base" name="base" maxlength="30" autocomplete="off" placeholder="Type any color" required aria-describedby="m-base e-base">
           <div class="chips" data-for="f-base"></div>
-          <p class="note" id="m-base" hidden></p>
+          <p class="note" id="m-base" role="status" hidden></p>
           <p class="err" id="e-base">Type a base color or tap one.</p>
 
           <label for="f-ink">Number color</label>
           <input id="f-ink" name="ink" maxlength="30" autocomplete="off" placeholder="Type any color" required aria-describedby="m-ink e-ink">
           <div class="chips" data-for="f-ink"></div>
-          <p class="note" id="m-ink" hidden></p>
+          <p class="note" id="m-ink" role="status" hidden></p>
           <p class="err" id="e-ink">Type a number color or tap one.</p>
 
           <fieldset>
@@ -198,7 +198,7 @@
       <p>Handmade e-bike number plate decals.</p>
     </div>
     <p id="contact-ways">Email noahswillner@icloud.com</p>
-    <p class="legal">Not affiliated with Sur-Ron, ODI or MotoCutz; their names describe which plate a decal fits. <a href="privacy.html">Privacy policy</a> <a href="terms.html">Terms of use</a></p>
+    <p class="legal">Not affiliated with Sur-Ron, ODI or MotoCutz; their names describe which plate a decal fits. <a href="privacy.html">Privacy policy</a> <a href="terms.html">Terms of use</a> <a href="accessibility.html">Accessibility</a></p>
   </footer>
 
   <dialog id="cart" closedby="any" aria-labelledby="cart-h">
