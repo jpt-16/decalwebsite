@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Miami Decals | Custom e-bike number plate decals</title>
+  <meta name="description" content="Handmade custom number plate decals for Ultra Bee, ODI and MotoCutz plates. Your number, your colors, holographic or clear laminate.">
+  <meta name="theme-color" content="#2b0f4a">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/anybody-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#home"><img src="assets/logo.webp" alt="Miami Decals" width="900" height="675"></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <button type="button" id="open-cart" class="cart-btn">Cart <span id="count">0</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div id="home-view">
+      <section class="cover" id="home">
+        <div class="panel panel-title">
+          <img src="assets/logo.webp" alt="Miami Decals" width="900" height="675" class="cover-logo">
+          <h1>Make your bike pop</h1>
+          <p>Custom number plate decals, cut by hand. Pick your number and your colors.</p>
+          <a class="btn" href="#shop">Shop the 3 plates</a>
+        </div>
+        <div class="panel panel-ride"><img src="assets/ride.svg" alt="Illustration of a rider pulling a wheelie on an e-bike in front of a Miami sunset" width="800" height="760" fetchpriority="high"></div>
+        <div class="panel panel-strip"><img src="assets/strip.svg" alt="" width="600" height="300"></div>
+        <div class="panel panel-neon"><img src="assets/hotel.svg" alt="" width="360" height="720"></div>
+      </section>
+
+      <section class="shop" id="shop" aria-labelledby="shop-h">
+        <h2 id="shop-h">Pick your plate</h2>
+        <ul class="products" id="products"></ul>
+      </section>
+
+      <section class="made" aria-labelledby="made-h">
+        <h2 id="made-h">From your screen to your bike</h2>
+        <ol>
+          <li><h3>You design it</h3><p>Type your number, logo, base color and number color. Choose holographic or clear laminate.</p></li>
+          <li><h3>I make it</h3><p>Printed on vinyl sticker paper, laminated, and cut on a Cricut Explore 4.</p></li>
+          <li><h3>It ships to you</h3><p>Your decal goes out in a bubble mailer.</p></li>
+        </ol>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-h">
+        <img src="assets/strip.svg" alt="" width="600" height="300" loading="lazy">
+        <div>
+          <h2 id="about-h">Hey, I'm Noah</h2>
+          <p>I make every decal myself. I started this to grow the e-bike community by making people's bikes pop.</p>
+          <p>No warehouse and no reselling. You pick how it looks, and I make that one.</p>
+        </div>
+      </section>
+    </div>
+
+    <section id="product-view" class="product" hidden aria-labelledby="p-name">
+      <a class="back" href="#shop">Back to all plates</a>
+      <div class="product-grid">
+        <div class="stage">
+          <div class="preview" id="preview"></div>
+          <p class="hint" id="hint">Move across the plate to catch the light.</p>
+          <p class="fine">This preview is a mockup. Shape, layout and exact colors can differ a little on the real decal.</p>
+        </div>
+
+        <form id="order-form" novalidate>
+          <h1 id="p-name" tabindex="-1"></h1>
+          <p class="price" id="p-price"></p>
+
+          <label for="f-number">Your number</label>
+          <input id="f-number" name="number" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="27" required aria-describedby="e-number">
+          <p class="err" id="e-number">Enter a number, up to 3 digits.</p>
+
+          <label for="f-logo">Logos you want</label>
+          <input id="f-logo" name="logo" maxlength="60" autocomplete="off" placeholder="Brand or logo names, or leave blank">
+
+          <label for="f-base">Base color</label>
+          <input id="f-base" name="base" maxlength="30" autocomplete="off" placeholder="Type any color" required aria-describedby="m-base e-base">
+          <div class="chips" data-for="f-base"></div>
+          <p class="note" id="m-base" hidden></p>
+          <p class="err" id="e-base">Type a base color or tap one.</p>
+
+          <label for="f-ink">Number color</label>
+          <input id="f-ink" name="ink" maxlength="30" autocomplete="off" placeholder="Type any color" required aria-describedby="m-ink e-ink">
+          <div class="chips" data-for="f-ink"></div>
+          <p class="note" id="m-ink" hidden></p>
+          <p class="err" id="e-ink">Type a number color or tap one.</p>
+
+          <fieldset>
+            <legend>Laminate</legend>
+            <div class="seg">
+              <label><input type="radio" name="laminate" value="Holographic" checked><span>Holographic</span></label>
+              <label><input type="radio" name="laminate" value="Clear"><span>Clear</span></label>
+            </div>
+          </fieldset>
+
+          <label for="f-notes">Anything else? <small>Optional</small></label>
+          <textarea id="f-notes" name="notes" rows="2" maxlength="200"></textarea>
+
+          <button class="btn btn-wide" type="submit">Add to cart</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="assets/logo.webp" alt="Miami Decals" width="900" height="675" class="foot-logo" loading="lazy">
+    <p>Handmade e-bike number plate decals. Not affiliated with Sur-Ron, ODI or MotoCutz; their names describe which plate a decal fits.</p>
+  </footer>
+
+  <dialog id="cart" closedby="any" aria-labelledby="cart-h">
+    <div class="drawer-head">
+      <h2 id="cart-h">Your cart</h2>
+      <button type="button" class="link" id="close-cart">Close</button>
+    </div>
+    <div class="drawer-body">
+      <p id="empty">Your cart is empty. <a href="#shop">Pick a plate</a> to start.</p>
+      <ul id="lines"></ul>
+      <form id="checkout" hidden>
+        <p class="total">Subtotal <b id="total"></b></p>
+        <p class="fine">Shipping is confirmed with you before you pay.</p>
+        <label for="c-name">Name</label>
+        <input id="c-name" name="name" autocomplete="name" required maxlength="80">
+        <label for="c-contact">Phone or email</label>
+        <input id="c-contact" name="contact" required maxlength="80">
+        <label for="c-address">Shipping address</label>
+        <textarea id="c-address" name="address" autocomplete="street-address" rows="3" required maxlength="250"></textarea>
+        <div class="send" id="send"></div>
+        <p role="status" id="status"></p>
+        <div id="pay"></div>
+        <textarea id="summary" readonly rows="8" hidden aria-label="Your order text"></textarea>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
