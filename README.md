@@ -17,6 +17,12 @@ Edit `config.js`:
 
 Apple Cash is for personal payments only and its terms do not allow business sales, so it is not offered.
 
+## Privacy and terms
+
+`privacy.html` and `terms.html` are drafts that no lawyer has reviewed. Noah needs to agree to the returns promise
+(replace or refund if damaged or wrong, reported within 14 days; cancel before it is made). Update the privacy page
+if you add analytics, a form service or a checkout.
+
 ## Still needed from Noah
 
 - His logo sheet, and more photos of real decals (the plate previews are drawn mockups).

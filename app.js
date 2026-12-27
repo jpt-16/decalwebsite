@@ -92,7 +92,6 @@ $("#products").innerHTML = Object.entries(PRODUCTS).map(([key, p]) => `
     <span class="title">${p.name}</span>
     <span class="row"><span class="cost">${money(SHOP.prices[key])}</span><span class="go">Customize &rarr;</span></span>
   </a></li>`).join("");
-$("#lineup").innerHTML = Object.keys(PRODUCTS).map((key) => plateSVG(key, samples[key])).join("");
 const contacts = [
   SHOP.phone && `<a href="sms:${esc(SHOP.phone)}">Text ${esc(SHOP.phone)}</a>`,
   SHOP.email && `<a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>`,

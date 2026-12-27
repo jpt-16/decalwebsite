@@ -48,10 +48,7 @@ h1:focus { outline: none; }
 .hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 24px; min-height: 620px; padding-block: 56px; }
 .lead { max-width: 40ch; font-size: 1.1rem; color: #45454f; margin: 0 0 28px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.lineup { display: flex; align-items: flex-end; justify-content: center; align-self: end; padding-bottom: 24px; }
-.lineup svg { width: 36%; height: auto; filter: drop-shadow(0 22px 16px rgb(11 11 16 / .28)); }
-.lineup svg + svg { margin-left: -4%; }
-.lineup svg:nth-child(2) { width: 42%; position: relative; z-index: 1; }
+.hero-decal { justify-self: center; width: min(100%, 500px); height: auto; rotate: 4deg; filter: drop-shadow(0 28px 22px rgb(11 11 16 / .3)); }
 
 .stats { display: flex; flex-wrap: wrap; margin-block: 0; }
 .stats div { display: flex; align-items: baseline; gap: 10px; padding: 16px 32px 16px 0; margin-right: 32px; border-right: var(--line); }
@@ -176,3 +173,9 @@ body:has(dialog[open]) { overflow: hidden; }
   *, *::before, *::after { transition: none !important; }
   .preview .holo, .preview .glare { transform: none; }
 }
+
+.legal a { display: inline-block; margin-left: 16px; }
+.legal-page { max-width: 46rem; margin: 0 auto; padding: 48px var(--pad) 72px; }
+.legal-page h1 { font-size: clamp(2.6rem, 6vw, 4rem); margin-bottom: 8px; }
+.legal-page h2 { font-size: 1.4rem; margin: 32px 0 8px; }
+.updated { color: #666670; margin-top: 0; }
