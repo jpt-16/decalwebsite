@@ -15,8 +15,9 @@ const PRODUCTS = {
   odi: {
     name: "ODI plate decal",
     blurb: "For the ODI front number plate.",
-    outline: "M40 40 Q150 8 260 40 Q286 52 282 90 L262 228 Q252 268 214 290 Q150 326 86 290 Q48 268 38 228 L18 90 Q14 52 40 40 Z",
-    numberY: 232, numberSize: 138, logoY: 76, stripeY: 92,
+    outline: "M40 42 L46 43 L52 51 L70 53 L75 48 L79 48 L108 52 L148 54 L181 53 L217 48 L220 48 L225 53 L240 51 L246 50 L251 42 L256 42 L287 72 L294 151 L280 195 L272 203 L276 212 L265 242 L258 245 L199 292 L184 295 L156 298 L141 298 L112 295 L97 292 L41 248 L31 241 L20 212 L23 201 L16 194 L6 165 L6 109 L9 71 Z",
+    numberY: 222, numberSize: 126, logoY: 88, stripeY: 103,
+    photo: "assets/odi.webp", photoAlt: "Black ODI plate decal with a white number 99 and two sponsor logos",
   },
   motocutz: {
     name: "MotoCutz plate decal",
@@ -87,7 +88,7 @@ const samples = {
 };
 $("#products").innerHTML = Object.entries(PRODUCTS).map(([key, p]) => `
   <li><a href="#plate-${key}">
-    <span class="art">${plateSVG(key, samples[key])}</span>
+    <span class="art">${p.photo ? `<img src="${p.photo}" alt="${p.photoAlt}" width="759" height="675">` : plateSVG(key, samples[key])}</span>
     <span class="kind">Plate decal</span>
     <span class="title">${p.name}</span>
     <span class="row"><span class="cost">${money(SHOP.prices[key])}</span><span class="go">Customize &rarr;</span></span>

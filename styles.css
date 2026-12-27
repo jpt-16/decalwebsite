@@ -179,3 +179,4 @@ body:has(dialog[open]) { overflow: hidden; }
 .legal-page h1 { font-size: clamp(2.6rem, 6vw, 4rem); margin-bottom: 8px; }
 .legal-page h2 { font-size: 1.4rem; margin: 32px 0 8px; }
 .updated { color: #666670; margin-top: 0; }
+.art img { display: block; width: min(100%, 260px); height: auto; aspect-ratio: 300 / 340; object-fit: contain; filter: drop-shadow(0 12px 10px rgb(11 11 16 / .22)); }
