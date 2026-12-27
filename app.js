@@ -9,21 +9,21 @@ const PRODUCTS = {
     name: "Ultra Bee plate decal",
     blurb: "For the Sur-Ron Ultra Bee front plate.",
     outline: "M69 74 L120 94 L154 95 L155 97 L155 118 L156 120 L159 119 L159 97 L161 95 L194 94 L243 74 L246 74 L248 76 L268 111 L278 123 L292 133 L294 138 L294 140 L281 155 L236 210 L236 214 L237 217 L248 241 L250 243 L254 242 L273 224 L275 224 L272 241 L270 245 L251 265 L249 265 L248 259 L240 231 L228 205 L225 203 L223 203 L178 220 L163 222 L146 222 L136 221 L89 204 L86 206 L84 210 L71 237 L60 265 L58 265 L42 240 L42 221 L48 215 L50 211 L50 204 L47 196 L41 190 L37 187 L14 182 L7 170 L6 166 L10 151 L12 146 L42 115 L67 75 Z",
-    numberY: 188, numberSize: 80, logoY: 209,
+    numberY: 188, numberSize: 80,
     photo: "assets/ultrabee.webp", size: [963, 643], photoAlt: "Black Ultra Bee plate decal template reading Design your own, with the Dirt Surfers name",
   },
   odi: {
     name: "ODI plate decal",
     blurb: "For the ODI front number plate.",
     outline: "M40 42 L46 43 L52 51 L71 53 L75 48 L80 48 L108 52 L148 54 L181 53 L217 48 L220 48 L225 53 L244 51 L246 50 L251 42 L256 42 L287 72 L294 151 L293 156 L279 196 L276 198 L272 202 L273 207 L276 210 L275 214 L264 243 L259 244 L251 252 L197 294 L168 297 L141 298 L98 293 L41 249 L38 245 L31 243 L20 212 L20 210 L23 207 L24 202 L22 199 L17 196 L6 165 L6 109 L9 70 Z",
-    numberY: 222, numberSize: 126, logoY: 88,
+    numberY: 222, numberSize: 126,
     photo: "assets/odi.webp", size: [759, 675], photoAlt: "Black ODI plate decal with a white number 99 and two sponsor logos",
   },
   motocutz: {
     name: "MotoCutz plate decal",
     blurb: "For the MotoCutz front number plate.",
     outline: "M31 43 L73 53 L146 68 L212 56 L268 44 L293 148 L258 215 L247 239 L241 264 L237 270 L231 270 L224 265 L219 265 L147 297 L79 264 L74 264 L66 269 L61 268 L58 264 L51 237 L46 224 L7 147 L18 99 L19 99 L19 93 Z",
-    numberY: 228, numberSize: 126, logoY: 88, stripeY: 96,
+    numberY: 228, numberSize: 126, stripeY: 96,
     photo: "assets/decal-black.webp", size: [855, 760], photoAlt: "Black MotoCutz plate decal with a white stripe and a large number 1",
   },
 };
@@ -51,11 +51,9 @@ function plateSVG(key, o) {
   const base = toColor(o.base || "") || NAMED.black;
   const ink = toColor(o.ink || "") || NAMED.white;
   const number = o.number || "27";
-  const logo = (o.logo || "YOUR LOGO").toUpperCase().slice(0, 28);
-  const fit = logo.length > 14 ? `textLength="170" lengthAdjust="spacingAndGlyphs"` : "";
   const size = number.length > 2 ? p.numberSize * 0.76 : p.numberSize;
   const shape = p.outline;
-  return `<svg viewBox="0 0 300 340" role="img" aria-label="${esc(`${p.name} preview: number ${number}, ${o.base || "black"} base, ${o.ink || "white"} number, ${o.laminate || "Holographic"} laminate${o.logo ? ", logos " + o.logo : ""}`)}">
+  return `<svg viewBox="0 0 300 340" role="img" aria-label="${esc(`${p.name} preview: number ${number}, ${o.base || "black"} base, ${o.ink || "white"} number, ${o.laminate || "Holographic"} laminate`)}">
     <defs>
       <clipPath id="${id}c"><path d="${shape}"/></clipPath>
       <linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="1" spreadMethod="reflect">
@@ -71,7 +69,6 @@ function plateSVG(key, o) {
       ${p.stripeY ? `<rect x="0" y="${p.stripeY}" width="300" height="5" fill="${ink}"/>` : ""}
       ${o.laminate === "Clear" ? "" : `<g class="holo"><rect x="-300" y="-340" width="900" height="1020" fill="url(#${id}h)"/></g>`}
       <text class="plate-num" x="146" y="${p.numberY}" font-size="${size}" text-anchor="middle" fill="${ink}">${esc(number)}</text>
-      <text class="plate-logo" x="150" y="${p.logoY}" font-size="17" text-anchor="middle" fill="${ink}" ${fit}>${esc(logo)}</text>
       <g class="glare"><rect x="70" y="-120" width="90" height="580" fill="url(#${id}g)" transform="rotate(24 115 170)"/></g>
     </g>
     <path d="${shape}" fill="none" stroke="#141118" stroke-width="1.5" stroke-linejoin="round"/>

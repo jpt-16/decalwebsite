@@ -79,7 +79,6 @@ h1:focus { outline: none; }
 .preview .glare { transform: translateX(calc(var(--x) * 240px)); }
 .glare { mix-blend-mode: soft-light; }
 .plate-num { font-family: Anybody, sans-serif; font-style: italic; font-weight: 900; }
-.plate-logo { font-family: Anybody, sans-serif; font-style: italic; font-weight: 800; }
 .hint { margin: 10px 0 0; font-weight: 600; }
 .fine { font-size: .92rem; margin: 6px 0; opacity: .85; }
 .product h1 { font-size: clamp(2rem, 3.6vw, 3rem); }
