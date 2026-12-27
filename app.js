@@ -329,6 +329,7 @@ checkout.addEventListener("submit", async (e) => {
         Name: c.name,
         "Phone or email": reach,
         "Shipping address": c.address || "Not given yet",
+        "US address": "Confirmed by customer",
         Order: order,
         Subtotal: `${money(total())} + shipping`,
       }),
