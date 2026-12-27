@@ -10,5 +10,5 @@ window.SHOP = {
   // Leave blank and customers are told you'll send a payment request.
   payLinks: { ultrabee: "", odi: "", motocutz: "" },
 
-  prices: { ultrabee: 18.99, odi: 14.99, motocutz: 14.99 },
+  prices: { ultrabee: 15, odi: 15, motocutz: 15 },
 };
