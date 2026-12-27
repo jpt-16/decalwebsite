@@ -16,26 +16,24 @@ const PRODUCTS = {
     name: "ODI plate decal",
     blurb: "For the ODI front number plate.",
     outline: "M40 42 L46 43 L52 51 L71 53 L75 48 L80 48 L108 52 L148 54 L181 53 L217 48 L220 48 L225 53 L244 51 L246 50 L251 42 L256 42 L287 72 L294 151 L293 156 L279 196 L276 198 L272 202 L273 207 L276 210 L275 214 L264 243 L259 244 L251 252 L197 294 L168 297 L141 298 L98 293 L41 249 L38 245 L31 243 L20 212 L20 210 L23 207 L24 202 L22 199 L17 196 L6 165 L6 109 L9 70 Z",
-    numberY: 222, numberSize: 126, logoY: 88, stripeY: 103,
+    numberY: 222, numberSize: 126, logoY: 88,
     photo: "assets/odi.webp", size: [759, 675], photoAlt: "Black ODI plate decal with a white number 99 and two sponsor logos",
   },
   motocutz: {
     name: "MotoCutz plate decal",
     blurb: "For the MotoCutz front number plate.",
     outline: "M69 74 L120 94 L154 95 L155 97 L155 118 L156 120 L159 119 L159 97 L161 95 L194 94 L243 74 L246 74 L248 76 L268 111 L278 123 L292 133 L294 138 L294 140 L281 155 L236 210 L236 214 L237 217 L248 241 L250 243 L254 242 L273 224 L275 224 L272 241 L270 245 L251 265 L249 265 L248 259 L240 231 L228 205 L225 203 L223 203 L178 220 L163 222 L146 222 L136 221 L89 204 L86 206 L84 210 L71 237 L60 265 L58 265 L42 240 L42 221 L48 215 L50 211 L50 204 L47 196 L41 190 L37 187 L14 182 L7 170 L6 166 L10 151 L12 146 L42 115 L67 75 Z",
-    numberY: 188, numberSize: 80, logoY: 209, stripeY: 122,
+    numberY: 188, numberSize: 80, logoY: 209,
     photo: "assets/motocutz.webp", size: [963, 643], photoAlt: "Black MotoCutz plate decal template reading Design your own, with the Dirt Surfers name",
   },
 };
 
 /* ---------- colors ---------- */
 const NAMED = {
-  "neon pink": "#ff2e93", "hot pink": "#ff3d8b", "neon green": "#39ff14", "neon yellow": "#f4ff29",
-  "neon orange": "#ff6a13", "neon blue": "#1f8bff", "miami blue": "#19d3da", "teal": "#0fb5a6",
-  "purple": "#6b2bd9", "black": "#141118", "white": "#ffffff", "red": "#e02424", "blue": "#1d4ed8",
-  "carbon": "#2e2e33", "chrome": "#c9ced6", "silver": "#c3c7cd", "gold": "#d4a73c",
+  red: "#d50000", white: "#ffffff", black: "#111111", blue: "#0047d6",
+  yellow: "#ffd600", orange: "#ff6a00", green: "#0f8a2f",
 };
-const CHIPS = ["black", "white", "hot pink", "miami blue", "purple", "neon orange", "neon yellow"];
+const CHIPS = ["red", "white", "black", "blue", "yellow", "orange", "green"];
 
 function toColor(text) {
   const t = text.trim().toLowerCase().replace(/\s+/g, " ");
@@ -50,8 +48,8 @@ function toColor(text) {
 let uid = 0;
 function plateSVG(key, o) {
   const p = PRODUCTS[key], id = "pl" + uid++;
-  const base = toColor(o.base || "") || "#ff3d8b";
-  const ink = toColor(o.ink || "") || "#ffffff";
+  const base = toColor(o.base || "") || NAMED.black;
+  const ink = toColor(o.ink || "") || NAMED.white;
   const number = o.number || "27";
   const logo = (o.logo || "YOUR LOGO").toUpperCase().slice(0, 28);
   const fit = logo.length > 14 ? `textLength="170" lengthAdjust="spacingAndGlyphs"` : "";
@@ -70,14 +68,13 @@ function plateSVG(key, o) {
     </defs>
     <g clip-path="url(#${id}c)">
       <rect width="300" height="340" fill="${base}"/>
-      <rect x="0" y="${p.stripeY}" width="300" height="8" fill="${ink}"/>
-      <path d="M-10 312 L310 228 L310 360 L-10 360 Z" fill="#000" opacity=".22"/>
+      ${p.stripeY ? `<rect x="0" y="${p.stripeY}" width="300" height="5" fill="${ink}"/>` : ""}
       ${o.laminate === "Clear" ? "" : `<g class="holo"><rect x="-300" y="-340" width="900" height="1020" fill="url(#${id}h)"/></g>`}
-      <text class="plate-num" x="146" y="${p.numberY}" font-size="${size}" text-anchor="middle" fill="${ink}" stroke="#141118" stroke-width="7" paint-order="stroke">${esc(number)}</text>
-      <text class="plate-logo" x="150" y="${p.logoY}" font-size="17" text-anchor="middle" fill="${ink}" stroke="#141118" stroke-width="3.5" paint-order="stroke" ${fit}>${esc(logo)}</text>
+      <text class="plate-num" x="146" y="${p.numberY}" font-size="${size}" text-anchor="middle" fill="${ink}">${esc(number)}</text>
+      <text class="plate-logo" x="150" y="${p.logoY}" font-size="17" text-anchor="middle" fill="${ink}" ${fit}>${esc(logo)}</text>
       <g class="glare"><rect x="70" y="-120" width="90" height="580" fill="url(#${id}g)" transform="rotate(24 115 170)"/></g>
     </g>
-    <path d="${shape}" fill="none" stroke="#141118" stroke-width="5" stroke-linejoin="round"/>
+    <path d="${shape}" fill="none" stroke="#141118" stroke-width="1.5" stroke-linejoin="round"/>
   </svg>`;
 }
 

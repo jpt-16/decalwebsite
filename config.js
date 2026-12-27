@@ -4,7 +4,7 @@ window.SHOP = {
 
   // Where orders get sent. Fill in at least one.
   phone: "",               // e.g. "+13055550123" — adds a "Text my order" button
-  email: "",               // e.g. "orders@example.com" — adds an "Email my order" button
+  email: "noahswillner@icloud.com",               // e.g. "orders@example.com" — adds an "Email my order" button
 
   // Payment links (Stripe, Square, etc). Stripe links accept Apple Pay.
   // Leave blank and customers are told you'll send a payment request.
