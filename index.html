@@ -161,8 +161,13 @@
           <p class="err" id="e-number">Enter a number, up to 3 digits.</p>
 
           <label for="f-logo">Logos you want</label>
-          <input id="f-logo" name="logo" maxlength="60" autocomplete="off" placeholder="Brand or logo names, or leave blank" aria-describedby="h-logo">
+          <input id="f-logo" name="logo" maxlength="300" autocomplete="off" placeholder="Tap names below or type your own" aria-describedby="h-logo">
           <p class="note" id="h-logo">Noah adds these for you. They don't show in the preview.</p>
+          <details class="logo-picker">
+            <summary>See the logo options</summary>
+            <a href="assets/logo-sheet.webp" target="_blank" rel="noopener"><img src="assets/logo-sheet.webp" alt="Logo sheet. Opens full size; the logo names are listed as buttons below." width="1165" height="833" loading="lazy"></a>
+            <div class="logo-names" id="logo-names" role="group" aria-label="Logo options"></div>
+          </details>
 
           <label for="f-base">Base color</label>
           <input id="f-base" name="base" maxlength="30" autocomplete="off" placeholder="Type any color" required aria-describedby="m-base e-base">

@@ -263,3 +263,10 @@ details p { margin: 0; padding: 14px 16px 18px; border-top: var(--line); }
 .trap { position: absolute; left: -999em; }
 #done { font-size: 1.15rem; font-weight: 700; }
 .btn:disabled { opacity: .6; cursor: wait; }
+
+.logo-picker { margin-top: 10px; }
+.logo-picker > a { display: block; background: #000; }
+.logo-picker img { width: 100%; height: auto; }
+.logo-names { display: flex; flex-wrap: wrap; gap: 6px; max-height: 220px; overflow-y: auto; padding: 12px; border-top: var(--line); }
+.logo-names button { min-height: 36px; padding: 4px 12px; border: 1px solid #c9c9d3; background: #fff; color: var(--ink); font: 500 .9rem "DM Sans", sans-serif; cursor: pointer; }
+.logo-names button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }

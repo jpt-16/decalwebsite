@@ -140,6 +140,28 @@ form.addEventListener("submit", (e) => {
   openCart();
 });
 
+/* logo options from Noah's sheet: tapping a name adds it to the logo box, tapping again removes it */
+const LOGOS = ["Thrill Seekers", "Guts", "TG Built", "Fox", "Monster Energy", "Red Bull", "Alpinestars", "Luna Cycle", "Sur-Ron", "Talaria", "Super73", "EBMX", "EBOX", "Charged Cycle Works", "Rippin Moto", "Frost Customs", "Prickly", "PK!", "TDE", "KKE", "ALR", "SMX", "W9", "4LI", "Milk Racing", "dbk", "FA", "Aspire", "Flow", "EXT", "KYB", "King Shocks", "TRP", "Magura", "Shimano", "Deity", "ProTaper", "FMF", "Dunlop", "Fasthouse", "FIH", "Trimm Supply", "Unmanageable", "Enjoy", "Stussy", "Vans", "Nike", "Louis Vuitton", "Gatorade", "Raising Cane's", "Chick-fil-A", "McDonald's", "In-N-Out", "Chipotle", "Fortnite"].sort((a, b) => a.localeCompare(b));
+const logoBox = $("#f-logo"), logoNames = $("#logo-names");
+const chosenLogos = () => logoBox.value.split(",").map((s) => s.trim()).filter(Boolean);
+function markLogos() {
+  const chosen = chosenLogos().map((s) => s.toLowerCase());
+  logoNames.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(chosen.includes(b.textContent.toLowerCase()))));
+}
+logoNames.innerHTML = LOGOS.map((n) => `<button type="button" aria-pressed="false">${esc(n)}</button>`).join("");
+logoNames.addEventListener("click", (e) => {
+  const name = e.target.closest("button")?.textContent;
+  if (!name) return;
+  const list = chosenLogos();
+  const at = list.findIndex((s) => s.toLowerCase() === name.toLowerCase());
+  if (at > -1) list.splice(at, 1); else list.push(name);
+  logoBox.value = list.join(", ").slice(0, logoBox.maxLength);
+  markLogos();
+  draw();
+});
+logoBox.addEventListener("input", markLogos);
+form.addEventListener("reset", () => setTimeout(markLogos));
+
 /* holographic laminate follows the pointer (and finger) */
 const preview = $("#preview");
 function tilt(e) {
