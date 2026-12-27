@@ -128,39 +128,70 @@ function mark(input) {
 }
 form.addEventListener("input", (e) => {
   if (e.target.name === "number") e.target.value = e.target.value.replace(/\D/g, "");
-  if (e.target.getAttribute("aria-invalid") === "true") mark(e.target);
+  if (e.target.id !== "f-logo" && e.target.getAttribute("aria-invalid") === "true") mark(e.target);
   draw();
 });
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const bad = [...form.querySelectorAll("[required]")].filter((i) => !mark(i));
+  if (!checkLogos(true)) bad.push(logoBox);
   if (bad.length) return bad[0].focus();
-  cart.push({ ...values(), product: current, qty: 1 });
+  cart.push({ ...values(), logo: onSheet(logoBox.value).join(", "), product: current, qty: 1 });
   save();
   openCart();
 });
 
 /* logo options from Noah's sheet: tapping a name adds it to the logo box, tapping again removes it */
-const LOGOS = ["Thrill Seekers", "Guts", "TG Built", "Fox", "Monster Energy", "Red Bull", "Alpinestars", "Luna Cycle", "Sur-Ron", "Talaria", "Super73", "EBMX", "EBOX", "Charged Cycle Works", "Rippin Moto", "Frost Customs", "Prickly", "PK!", "TDE", "KKE", "ALR", "SMX", "W9", "4LI", "Milk Racing", "dbk", "FA", "Aspire", "Flow", "EXT", "KYB", "King Shocks", "TRP", "Magura", "Shimano", "Deity", "ProTaper", "FMF", "Dunlop", "Fasthouse", "FIH", "Trimm Supply", "Unmanageable", "Enjoy", "Stussy", "Vans", "Nike", "Louis Vuitton", "Gatorade", "Raising Cane's", "Chick-fil-A", "McDonald's", "In-N-Out", "Chipotle", "Fortnite"].sort((a, b) => a.localeCompare(b));
+const LOGOS = ["Thrill Seekers", "Guts", "TG Built", "Fox", "Monster Energy", "Red Bull", "Alpinestars", "Luna Cycle", "Sur-Ron", "Talaria", "Super73", "EBMX", "EBOX", "Charged Cycle Works", "Rippin Moto", "Frost Customs", "Prickly", "PK!", "TDE", "KKE", "ALR", "SMX", "W9", "4LI", "Milk Racing", "dbk", "FA", "Aspire", "Flow", "EXT", "KYB", "King Shocks", "TRP", "Magura", "Shimano", "Deity", "ProTaper", "FMF", "Dunlop", "Fasthouse", "FIH", "Trimm Supply", "Unmanageable", "Enjoy", "Stussy", "Vans", "Nike", "Louis Vuitton", "Gatorade", "Hooters", "VP Racing", "Raising Cane's", "Chick-fil-A", "McDonald's", "In-N-Out", "Chipotle", "Fortnite"].sort((a, b) => a.localeCompare(b));
+const MAX_LOGOS = 5;
 const logoBox = $("#f-logo"), logoNames = $("#logo-names");
+const plain = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+// every name on the sheet, plus the other ways people tend to type some of them
+const KNOWN = new Map(LOGOS.map((n) => [plain(n), n]));
+Object.entries({
+  "Monster Energy": ["monster"], "Fox": ["fox racing"], "TG Built": ["tg"], "Louis Vuitton": ["lv"], "Raising Cane's": ["canes"],
+  "Charged Cycle Works": ["charged"], "Rippin Moto": ["rippin"], "Luna Cycle": ["luna"], "King Shocks": ["king"], "PK!": ["pk"],
+}).forEach(([name, others]) => others.forEach((o) => KNOWN.set(plain(o), name)));
 const chosenLogos = () => logoBox.value.split(",").map((s) => s.trim()).filter(Boolean);
+const findLogo = (s) => KNOWN.get(plain(s));
+const onSheet = (text) => [...new Set(text.split(",").map(findLogo).filter(Boolean))].slice(0, MAX_LOGOS);
+
+function logoError(message) {
+  logoBox.setAttribute("aria-invalid", String(Boolean(message)));
+  if ($("#e-logo").textContent !== message) $("#e-logo").textContent = message;
+}
+// while someone is still typing, the last name is left alone until they finish it
+function checkLogos(finished) {
+  const list = chosenLogos();
+  const typing = !finished && !logoBox.value.trim().endsWith(",") ? list.pop() : null;
+  const missing = list.filter((s) => !findLogo(s));
+  if (typing && ![...KNOWN.keys()].some((k) => k.startsWith(plain(typing)))) missing.push(typing);
+  const count = new Set(chosenLogos().map((s) => findLogo(s) || s)).size;
+  logoError(missing.length ? `Logo not available: ${missing.join(", ")}`
+    : count > MAX_LOGOS ? `You can pick up to ${MAX_LOGOS} logos.` : "");
+  return !missing.length && count <= MAX_LOGOS;
+}
 function markLogos() {
-  const chosen = chosenLogos().map((s) => s.toLowerCase());
-  logoNames.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(chosen.includes(b.textContent.toLowerCase()))));
+  const chosen = chosenLogos().map(findLogo);
+  logoNames.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(chosen.includes(b.textContent))));
 }
 logoNames.innerHTML = LOGOS.map((n) => `<button type="button" aria-pressed="false">${esc(n)}</button>`).join("");
 logoNames.addEventListener("click", (e) => {
   const name = e.target.closest("button")?.textContent;
   if (!name) return;
   const list = chosenLogos();
-  const at = list.findIndex((s) => s.toLowerCase() === name.toLowerCase());
-  if (at > -1) list.splice(at, 1); else list.push(name);
-  logoBox.value = list.join(", ").slice(0, logoBox.maxLength);
+  const at = list.findIndex((s) => findLogo(s) === name);
+  if (at > -1) list.splice(at, 1);
+  else if (list.length >= MAX_LOGOS) return logoError(`You can pick up to ${MAX_LOGOS} logos.`);
+  else list.push(name);
+  logoBox.value = list.join(", ");
+  checkLogos(true);
   markLogos();
   draw();
 });
-logoBox.addEventListener("input", markLogos);
-form.addEventListener("reset", () => setTimeout(markLogos));
+logoBox.addEventListener("input", () => { checkLogos(false); markLogos(); });
+logoBox.addEventListener("change", () => checkLogos(true));
+form.addEventListener("reset", () => setTimeout(() => { logoError(""); markLogos(); }));
 
 /* holographic laminate follows the pointer (and finger) */
 const preview = $("#preview");
@@ -205,7 +236,7 @@ const dialog = $("#cart");
 let cart = [];
 try {
   const stored = JSON.parse(localStorage.getItem("cart"));
-  if (Array.isArray(stored)) cart = stored.filter((i) => Object.hasOwn(PRODUCTS, i?.product));
+  if (Array.isArray(stored)) cart = stored.filter((i) => Object.hasOwn(PRODUCTS, i?.product)).map((i) => ({ ...i, logo: onSheet(String(i.logo || "")).join(", ") }));
 } catch { /* storage blocked or corrupt: start empty */ }
 
 const total = () => cart.reduce((sum, i) => sum + SHOP.prices[i.product] * i.qty, 0);

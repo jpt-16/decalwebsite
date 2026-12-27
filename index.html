@@ -97,7 +97,7 @@
             <p class="eyebrow blue">Frequently asked questions</p>
             <h2 id="faq-h">Ask before you ride</h2>
             <details name="faq" open><summary>How do I order?</summary><p>Pick your plate, type your number, logos and colors, add it to your cart, then enter your phone number or email and send it. Noah contacts you from there.</p></details>
-            <details name="faq"><summary>What can I change?</summary><p>Your number, the logos, the base color, the number color and the laminate. There is a notes box for anything else.</p></details>
+            <details name="faq"><summary>What can I change?</summary><p>Your number, up to 5 logos from the logo sheet, the base color, the number color and the laminate. There is a notes box for anything else.</p></details>
             <details name="faq"><summary>Holographic or clear laminate?</summary><p>Holographic shifts color as light moves across it. Clear keeps your colors as you picked them.</p></details>
             <details name="faq"><summary>How do I pay?</summary><p>You don't pay on the website. Noah contacts you with the shipping cost and how to pay.</p></details>
             <details name="faq"><summary>How is it shipped?</summary><p>In a bubble mailer.</p></details>
@@ -160,9 +160,10 @@
           <input id="f-number" name="number" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="27" required aria-describedby="e-number">
           <p class="err" id="e-number">Enter a number, up to 3 digits.</p>
 
-          <label for="f-logo">Logos you want</label>
-          <input id="f-logo" name="logo" maxlength="300" autocomplete="off" placeholder="Tap names below or type your own" aria-describedby="h-logo">
-          <p class="note" id="h-logo">Noah adds these for you. They don't show in the preview.</p>
+          <label for="f-logo">Logos you want <small>Up to 5</small></label>
+          <input id="f-logo" name="logo" maxlength="300" autocomplete="off" placeholder="Tap names below or type them" aria-describedby="e-logo h-logo">
+          <p class="err" id="e-logo" role="alert"></p>
+          <p class="note" id="h-logo">Only logos from the sheet, separated by commas. They don't show in the preview.</p>
           <details class="logo-picker">
             <summary>See the logo options</summary>
             <a href="assets/logo-sheet.webp" target="_blank" rel="noopener"><img src="assets/logo-sheet.webp" alt="Logo sheet. Opens full size; the logo names are listed as buttons below." width="1165" height="833" loading="lazy"></a>
