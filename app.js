@@ -297,7 +297,6 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 /* ---------- sending the order ---------- */
 // FormSubmit emails the order to SHOP.email, so there is no server to run.
 const checkout = $("#checkout"), contact = $("#c-contact"), sendButton = $("#send");
-const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const isPhone = (v) => /^[\d\s()+.-]+$/.test(v) && v.replace(/\D/g, "").length >= 10;
 contact.addEventListener("input", () => contact.removeAttribute("aria-invalid"));
 
@@ -305,7 +304,7 @@ checkout.addEventListener("submit", async (e) => {
   e.preventDefault();
   const c = Object.fromEntries(new FormData(checkout));
   const reach = c.contact.trim();
-  if (!isEmail(reach) && !isPhone(reach)) {
+  if (!isPhone(reach)) {
     contact.setAttribute("aria-invalid", "true");
     return contact.focus();
   }
@@ -325,9 +324,8 @@ checkout.addEventListener("submit", async (e) => {
         _template: "table",
         _captcha: "false",
         _honey: c._honey,
-        ...(isEmail(reach) && { _replyto: reach }),
         Name: c.name,
-        "Phone or email": reach,
+        Phone: reach,
         "Shipping address": c.address || "Not given yet",
         "US address": "Confirmed by customer",
         Order: order,
@@ -345,7 +343,7 @@ checkout.addEventListener("submit", async (e) => {
     $("#done").focus();
   } catch {
     // keep the cart, and give another way to get the order to Noah
-    $("#summary").value = `${order}\nName: ${c.name}\nContact: ${reach}\nShip to: ${c.address}`;
+    $("#summary").value = `${order}\nName: ${c.name}\nPhone: ${reach}\nShip to: ${c.address}`;
     $("#summary").hidden = false;
     status.innerHTML = `Your order did not send. Try again, or email the text below to <a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>.`;
   } finally {

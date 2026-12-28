@@ -96,7 +96,7 @@
           <div data-reveal="left">
             <p class="eyebrow blue">Frequently asked questions</p>
             <h2 id="faq-h">Ask before you ride</h2>
-            <details name="faq" open><summary>How do I order?</summary><p>Pick your plate, type your number, logos and colors, add it to your cart, then enter your phone number or email and send it. Noah contacts you from there.</p></details>
+            <details name="faq" open><summary>How do I order?</summary><p>Pick your plate, type your number, logos and colors, add it to your cart, then enter your phone number and send it. Noah contacts you from there.</p></details>
             <details name="faq"><summary>What can I change?</summary><p>Your number, up to 5 logos from the logo sheet, the base color, the number color and the laminate. There is a notes box for anything else.</p></details>
             <details name="faq"><summary>Holographic or clear laminate?</summary><p>Holographic shifts color as light moves across it. Clear keeps your colors as you picked them.</p></details>
             <details name="faq"><summary>How do I pay?</summary><p>You don't pay on the website. Noah contacts you with the shipping cost and how to pay.</p></details>
@@ -221,9 +221,9 @@
         <p class="fine">You don't pay here. Send your order and Noah will contact you about shipping and payment.</p>
         <label for="c-name">Name</label>
         <input id="c-name" name="name" autocomplete="name" required maxlength="80">
-        <label for="c-contact">Phone number or email</label>
-        <input id="c-contact" name="contact" required maxlength="80" aria-describedby="e-contact">
-        <p class="err" id="e-contact">Enter a phone number with area code, or an email address.</p>
+        <label for="c-contact">Phone number</label>
+        <input id="c-contact" name="contact" type="tel" autocomplete="tel" required maxlength="80" aria-describedby="e-contact">
+        <p class="err" id="e-contact">Enter a phone number with area code.</p>
         <label for="c-address">Shipping address <small>Optional, Noah can ask later</small></label>
         <textarea id="c-address" name="address" autocomplete="street-address" rows="3" maxlength="250"></textarea>
         <div class="trap" aria-hidden="true"><label for="c-web">Leave this empty</label><input id="c-web" name="_honey" tabindex="-1" autocomplete="off"></div>
