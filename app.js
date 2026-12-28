@@ -255,7 +255,9 @@ function render() {
   $("#open-cart").setAttribute("aria-label", `Cart, ${items} item${items === 1 ? "" : "s"}`);
   $("#empty").hidden = cart.length > 0;
   $("#checkout").hidden = cart.length === 0;
-  $("#total").textContent = money(total());
+  $("#subtotal").textContent = money(total());
+  $("#shipping").textContent = money(SHOP.shipping);
+  $("#total").textContent = money(total() + SHOP.shipping);
   $("#lines").innerHTML = cart.map((i, n) => `
     <li>
       <span class="thumb">${plateSVG(i.product, i)}</span>
@@ -329,7 +331,9 @@ checkout.addEventListener("submit", async (e) => {
         "Shipping address": c.address || "Not given yet",
         "US address": "Confirmed by customer",
         Order: order,
-        Subtotal: `${money(total())} + shipping`,
+        Subtotal: money(total()),
+        Shipping: money(SHOP.shipping),
+        Total: money(total() + SHOP.shipping),
       }),
     });
     const data = await res.json();
@@ -339,11 +343,11 @@ checkout.addEventListener("submit", async (e) => {
     checkout.reset();
     $("#empty").hidden = true;
     $("#done").hidden = false;
-    $("#done").textContent = `Order sent. Noah will contact you at ${reach} about shipping and payment.`;
+    $("#done").textContent = `Order sent. Noah will contact you at ${reach} about payment.`;
     $("#done").focus();
   } catch {
     // keep the cart, and give another way to get the order to Noah
-    $("#summary").value = `${order}\nName: ${c.name}\nPhone: ${reach}\nShip to: ${c.address}`;
+    $("#summary").value = `${order}\nShipping: ${money(SHOP.shipping)}\nTotal: ${money(total() + SHOP.shipping)}\nName: ${c.name}\nPhone: ${reach}\nShip to: ${c.address}`;
     $("#summary").hidden = false;
     status.innerHTML = `Your order did not send. Try again, or email the text below to <a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>.`;
   } finally {

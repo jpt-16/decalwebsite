@@ -12,7 +12,7 @@ Edit `config.js` to change the order email or prices.
 
 Orders are emailed through [FormSubmit](https://formsubmit.co). The first order sent to a new address makes
 FormSubmit email that address an activation link. **Noah has to click it**, or no orders arrive. The website takes
-no payment: Noah contacts each customer about shipping and payment.
+no payment: Noah contacts each customer about payment.
 
 ## Privacy and terms
 
@@ -23,7 +23,7 @@ if you add analytics, a form service or a checkout.
 ## Still needed from Noah
 
 - His logo sheet, and more photos of real decals (the plate previews are drawn mockups).
-- Shipping price, and whether holographic costs more.
+- Whether holographic costs more. (Shipping is $5 per order, set in `config.js`.)
 - The real outline of each plate, to tighten up the previews (`PRODUCTS` in `app.js`).
 
 The home page layout and animations follow miamidesignz.com, in Miami Decals colors (`motion.js` runs the slideshow and scroll effects).

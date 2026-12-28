@@ -99,8 +99,8 @@
             <details name="faq" open><summary>How do I order?</summary><p>Pick your decal, type your number, logos and colors, add it to your cart, then enter your phone number and send it. Noah contacts you from there.</p></details>
             <details name="faq"><summary>What can I change?</summary><p>Your number, up to 5 logos from the logo sheet, the base color, the number color and the laminate. There is a notes box for anything else.</p></details>
             <details name="faq"><summary>Holographic or clear laminate?</summary><p>Holographic shifts color as light moves across it. Clear keeps your colors as you picked them.</p></details>
-            <details name="faq"><summary>How do I pay?</summary><p>You don't pay on the website. Noah contacts you with the shipping cost and how to pay.</p></details>
-            <details name="faq"><summary>How is it shipped?</summary><p>In a bubble mailer, to US addresses only. There is no international shipping.</p></details>
+            <details name="faq"><summary>How do I pay?</summary><p>You don't pay on the website. Noah contacts you about how to pay. Your total includes $5 shipping per order.</p></details>
+            <details name="faq"><summary>How is it shipped?</summary><p>In a bubble mailer for $5 per order, to US addresses only. There is no international shipping.</p></details>
             <details name="faq"><summary>What if it arrives damaged?</summary><p>Send a photo within 14 days of delivery for a replacement or refund. The <a href="terms.html">terms of use</a> have the details.</p></details>
           </div>
           <img data-reveal="right" src="assets/odi.webp" alt="" width="759" height="675" loading="lazy">
@@ -218,8 +218,10 @@
       <p id="empty">Your cart is empty. <a href="#shop">Pick a decal</a> to start.</p>
       <ul id="lines"></ul>
       <form id="checkout" hidden>
-        <p class="total">Subtotal <b id="total"></b></p>
-        <p class="fine">You don't pay here. Send your order and Noah will contact you about shipping and payment.</p>
+        <p class="row-sum">Subtotal <span id="subtotal"></span></p>
+        <p class="row-sum">Shipping (US only) <span id="shipping"></span></p>
+        <p class="total">Total <b id="total"></b></p>
+        <p class="fine">You don't pay here. Send your order and Noah will contact you about payment.</p>
         <label for="c-name">Name</label>
         <input id="c-name" name="name" autocomplete="name" required maxlength="80">
         <label for="c-contact">Phone number</label>
