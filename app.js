@@ -17,14 +17,14 @@ const PRODUCTS = {
     blurb: "For ODI front ends.",
     outline: "M40 42 L46 43 L52 51 L71 53 L75 48 L80 48 L108 52 L148 54 L181 53 L217 48 L220 48 L225 53 L244 51 L246 50 L251 42 L256 42 L287 72 L294 151 L293 156 L279 196 L276 198 L272 202 L273 207 L276 210 L275 214 L264 243 L259 244 L251 252 L197 294 L168 297 L141 298 L98 293 L41 249 L38 245 L31 243 L20 212 L20 210 L23 207 L24 202 L22 199 L17 196 L6 165 L6 109 L9 70 Z",
     numberY: 222, numberSize: 126,
-    photo: "assets/odi.webp", size: [759, 675], photoAlt: "Black ODI decal with a white number 99 and two sponsor logos",
+    photo: "assets/odi-blank.webp", size: [908, 802], photoAlt: "Black ODI decal reading Design your own",
   },
   motocutz: {
     name: "MotoCutz decal",
     blurb: "For MotoCutz front ends.",
     outline: "M31 43 L73 53 L146 68 L212 56 L268 44 L293 148 L258 215 L247 239 L241 264 L237 270 L231 270 L224 265 L219 265 L147 297 L79 264 L74 264 L66 269 L61 268 L58 264 L51 237 L46 224 L7 147 L18 99 L19 99 L19 93 Z",
     numberY: 228, numberSize: 126, stripeY: 96,
-    photo: "assets/decal-black.webp", size: [855, 760], photoAlt: "Black MotoCutz decal with a white stripe and a large number 1",
+    photo: "assets/motocutz-blank.webp", size: [881, 767], photoAlt: "Black MotoCutz decal reading Design your own, with a white stripe across the top",
   },
 };
 
