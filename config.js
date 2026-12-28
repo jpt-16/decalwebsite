@@ -11,5 +11,6 @@ window.SHOP = {
   // { quote: "What they said", name: "First name" },
   reviews: [],
 
+  holographicExtra: 2,     // added to each decal with holographic laminate
   shipping: 5,             // one flat charge per order, US only
 };

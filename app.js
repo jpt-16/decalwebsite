@@ -99,6 +99,7 @@ function draw() {
   const v = values();
   $("#preview").innerHTML = plateSVG(current, v);
   $("#hint").hidden = v.laminate === "Clear";
+  $("#p-price").textContent = money(unitPrice({ product: current, laminate: v.laminate }));
   for (const [field, noteId] of [["base", "#m-base"], ["ink", "#m-ink"]]) {
     const unknown = v[field].trim().length > 2 && !toColor(v[field]);
     $(noteId).hidden = !unknown;
@@ -220,7 +221,6 @@ function route() {
     }
     $("#p-name").textContent = PRODUCTS[key].name;
     document.title = `${PRODUCTS[key].name} | ${SHOP.name}`;
-    $("#p-price").textContent = money(SHOP.prices[key]);
     draw();
     scrollTo({ top: 0, behavior: "instant" });
     $("#p-name").focus({ preventScroll: true });
@@ -239,7 +239,8 @@ try {
   if (Array.isArray(stored)) cart = stored.filter((i) => Object.hasOwn(PRODUCTS, i?.product)).map((i) => ({ ...i, logo: onSheet(String(i.logo || "")).join(", ") }));
 } catch { /* storage blocked or corrupt: start empty */ }
 
-const total = () => cart.reduce((sum, i) => sum + SHOP.prices[i.product] * i.qty, 0);
+const unitPrice = (i) => SHOP.prices[i.product] + (i.laminate === "Clear" ? 0 : SHOP.holographicExtra);
+const total = () => cart.reduce((sum, i) => sum + unitPrice(i) * i.qty, 0);
 const describe = (i) => [
   `Number ${i.number}`, `${i.base} base`, `${i.ink} number`, `${i.laminate} laminate`,
   i.logo && `Logos: ${i.logo}`, i.notes && `Note: ${i.notes}`,
@@ -271,7 +272,7 @@ function render() {
           <button type="button" class="link" data-n="${n}" data-d="0" aria-label="Remove ${PRODUCTS[i.product].name}">Remove</button>
         </div>
       </div>
-      <span class="line-cost">${money(SHOP.prices[i.product] * i.qty)}</span>
+      <span class="line-cost">${money(unitPrice(i) * i.qty)}</span>
     </li>`).join("");
   $("#status").textContent = "";
   $("#done").hidden = true;
@@ -310,7 +311,7 @@ checkout.addEventListener("submit", async (e) => {
     contact.setAttribute("aria-invalid", "true");
     return contact.focus();
   }
-  const order = cart.map((i) => `${i.qty} x ${PRODUCTS[i.product].name} (${money(SHOP.prices[i.product])} each): ${describe(i)}`).join("\n");
+  const order = cart.map((i) => `${i.qty} x ${PRODUCTS[i.product].name} (${money(unitPrice(i))} each): ${describe(i)}`).join("\n");
   const status = $("#status");
   status.textContent = "";
   $("#summary").hidden = true;
