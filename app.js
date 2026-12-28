@@ -356,5 +356,11 @@ checkout.addEventListener("submit", async (e) => {
   }
 });
 
+if (SHOP.reviews?.length) {
+  $("#reviews").innerHTML = SHOP.reviews.map((r) => `<li><blockquote><p>${esc(r.quote)}</p><footer>${esc(r.name)}</footer></blockquote></li>`).join("");
+  $("#reviews").hidden = false;
+  $("#no-reviews").hidden = true;
+}
+
 render();
 route();

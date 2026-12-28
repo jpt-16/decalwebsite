@@ -275,3 +275,9 @@ details p { margin: 0; padding: 14px 16px 18px; border-top: var(--line); }
 .agree input[type="checkbox"] { flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; }
 .row-sum { display: flex; justify-content: space-between; margin: 12px 0 0; }
 .row-sum ~ .row-sum { margin-top: 4px; }
+.reviews { text-align: center; }
+.reviews ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; list-style: none; margin: 0 0 28px; padding: 0; }
+.reviews li { border: var(--line); border-radius: 14px; padding: 22px; box-shadow: 0 0 14px rgb(11 11 16 / .12); }
+.reviews blockquote { margin: 0; }
+.reviews footer { font-weight: 700; }
+.reviews > p { margin: 0 0 20px; }

@@ -7,5 +7,9 @@ window.SHOP = {
   phone: "",               // optional, shown as a contact on the site
 
   prices: { ultrabee: 18.99, odi: 15, motocutz: 15 },
+  // Real customer reviews only, shared with the customer's OK. Example:
+  // { quote: "What they said", name: "First name" },
+  reviews: [],
+
   shipping: 5,             // one flat charge per order, US only
 };
