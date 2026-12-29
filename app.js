@@ -26,6 +26,13 @@ const PRODUCTS = {
     numberY: 228, numberSize: 126, stripeY: 96,
     photo: "assets/motocutz-blank.webp", size: [881, 767], photoAlt: "Black MotoCutz decal reading Design your own, with a white stripe across the top",
   },
+  lbxfender: {
+    name: "LBX rear fender decal",
+    blurb: "For the LBX rear fender.",
+    outline: "M10 34 L14 34 L17 36 L56 108 L60 113 L65 118 L71 122 L82 126 L110 136 L134 142 L149 144 L165 142 L189 136 L223 125 L235 118 L240 115 L244 108 L282 36 L285 34 L290 34 L293 36 L294 42 L286 67 L277 98 L271 111 L260 125 L250 139 L242 155 L237 172 L226 216 L211 270 L208 277 L206 281 L198 289 L187 295 L170 303 L157 306 L145 306 L130 303 L115 296 L102 288 L95 281 L90 272 L85 255 L74 214 L65 175 L59 157 L51 140 L28 109 L23 98 L14 67 L6 41 L7 36 Z",
+    numberY: 241, numberSize: 84,
+    photo: "assets/lbx-fender.webp", size: [908, 861], photoAlt: "Black LBX rear fender decal reading Design your own",
+  },
 };
 
 /* ---------- colors ---------- */

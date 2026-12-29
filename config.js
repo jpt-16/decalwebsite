@@ -6,7 +6,7 @@ window.SHOP = {
   email: "noahswillner@icloud.com",
   phone: "",               // optional, shown as a contact on the site
 
-  prices: { ultrabee: 18.99, odi: 15, motocutz: 15 },
+  prices: { ultrabee: 18.99, odi: 15, motocutz: 15, lbxfender: 15 },
   // Real customer reviews only, shared with the customer's OK. Example:
   // { quote: "What they said", name: "First name" },
   reviews: [],

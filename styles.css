@@ -253,7 +253,7 @@ details p { margin: 0; padding: 14px 16px 18px; border-top: var(--line); }
   *, *::before, *::after { animation: none !important; }
   .ticker-run p { width: auto; white-space: normal; text-align: center; }
   .fits-run { width: auto; justify-content: center; }
-  .fits-run div + div, .fits-run span:nth-child(n+4) { display: none; }
+  .fits-run div + div, .fits-run span:nth-child(n+5) { display: none; }
   .fits-run div { flex-wrap: wrap; justify-content: center; }
 }
 
@@ -281,3 +281,7 @@ details p { margin: 0; padding: 14px 16px 18px; border-top: var(--line); }
 .reviews blockquote { margin: 0; }
 .reviews footer { font-weight: 700; }
 .reviews > p { margin: 0 0 20px; }
+/* four decals: 1, 2 or 4 across, never one left over */
+.products { grid-template-columns: 1fr; }
+@media (min-width: 620px) { .products { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1060px) { .products { grid-template-columns: repeat(4, 1fr); } }
