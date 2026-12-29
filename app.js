@@ -305,7 +305,7 @@ if (!("closedBy" in HTMLDialogElement.prototype)) {
 }
 
 /* ---------- sending the order ---------- */
-// FormSubmit emails the order to SHOP.email, so there is no server to run.
+// Web3Forms emails the order to the address the access key belongs to, so there is no server to run.
 const checkout = $("#checkout"), contact = $("#c-contact"), sendButton = $("#send");
 const isPhone = (v) => /^[\d\s()+.-]+$/.test(v) && v.replace(/\D/g, "").length >= 10;
 contact.addEventListener("input", () => contact.removeAttribute("aria-invalid"));
@@ -325,15 +325,15 @@ checkout.addEventListener("submit", async (e) => {
   sendButton.disabled = true;
   sendButton.textContent = "Sending...";
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${SHOP.email}`, {
+    const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       signal: AbortSignal.timeout(20000),
       body: JSON.stringify({
-        _subject: `New decal order from ${c.name}`,
-        _template: "table",
-        _captcha: "false",
-        _honey: c._honey,
+        access_key: SHOP.orderKey,
+        subject: `New decal order from ${c.name}`,
+        from_name: SHOP.name,
+        botcheck: c.botcheck || "",
         Name: c.name,
         Phone: reach,
         "Shipping address": c.address || "Not given yet",
@@ -345,7 +345,7 @@ checkout.addEventListener("submit", async (e) => {
       }),
     });
     const data = await res.json();
-    if (!res.ok || String(data.success) !== "true") throw new Error(data.message);
+    if (!res.ok || data.success !== true) throw new Error(data.message);
     cart = [];
     save();
     checkout.reset();
@@ -357,7 +357,7 @@ checkout.addEventListener("submit", async (e) => {
     // keep the cart, and give another way to get the order to Noah
     $("#summary").value = `${order}\nShipping: ${money(SHOP.shipping)}\nTotal: ${money(total() + SHOP.shipping)}\nName: ${c.name}\nPhone: ${reach}\nShip to: ${c.address}`;
     $("#summary").hidden = false;
-    // a ready-written email from the customer's own app works even when FormSubmit is down
+    // a ready-written email from the customer's own app works even when the form service is down
     const mail = `mailto:${SHOP.email}?subject=${encodeURIComponent("Decal order from " + c.name)}&body=${encodeURIComponent($("#summary").value)}`;
     status.innerHTML = `Our order form is not responding. Your cart is saved. Tap below to email your order instead, then press Send in your email app.<a class="btn btn-wide" href="${esc(mail)}">Email my order</a>`;
   } finally {

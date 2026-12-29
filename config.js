@@ -2,7 +2,8 @@
 window.SHOP = {
   name: "Miami Decals",   // used in order messages and the tab title; the logo is assets/logo.webp
 
-  // Orders from the website are emailed here (through formsubmit.co).
+  // Orders from the website are emailed here through web3forms.com. This access key is meant to be public.
+  orderKey: "51d4d52c-2894-4fe8-adaa-75fb20dea171",
   email: "noahswillner@icloud.com",
   phone: "",               // optional, shown as a contact on the site
 

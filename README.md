@@ -10,9 +10,8 @@ Static website for Noah's custom e-bike number plate decals. No build step.
 
 Edit `config.js` to change the order email or prices.
 
-Orders are emailed through [FormSubmit](https://formsubmit.co). The first order sent to a new address makes
-FormSubmit email that address an activation link. **Noah has to click it**, or no orders arrive. The website takes
-no payment: Noah contacts each customer about payment.
+Orders are emailed through [Web3Forms](https://web3forms.com) to the address that owns the access key
+(`orderKey` in `config.js`). The website takes no payment: Noah contacts each customer about payment.
 
 ## Privacy and terms
 
