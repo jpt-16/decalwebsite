@@ -105,7 +105,7 @@ const card = ([key, p]) => `
     <span class="row"><span class="cost">${money(SHOP.prices[key])}</span><span class="go">${p.sport ? "Choose" : "Customize"} &rarr;</span></span>
   </a></li>`;
 $("#products").innerHTML = Object.entries(PRODUCTS).filter(([, p]) => !p.sport).map(card).join("");
-$("#sports").innerHTML = Object.entries(PRODUCTS).filter(([, p]) => p.sport).map(card).join("");
+$("#sports-list").innerHTML = Object.entries(PRODUCTS).filter(([, p]) => p.sport).map(card).join("");
 const contacts = [
   SHOP.phone && `<a href="sms:${esc(SHOP.phone)}">Text ${esc(SHOP.phone)}</a>`,
   SHOP.email && `<a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>`,
