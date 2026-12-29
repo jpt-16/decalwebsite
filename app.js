@@ -45,6 +45,10 @@ const PRODUCTS = {
     name: "Vikings decal", sport: true,
     photo: "assets/sport-vikings.webp", size: [908, 735], photoAlt: "Black decal with two Vikings heads, SKOL lettering and a number 18",
   },
+  chiefs: {
+    name: "Chiefs decal", sport: true,
+    photo: "assets/sport-chiefs.webp", size: [908, 737], photoAlt: "Black decal with two KC arrowheads, CHIEFS lettering and a number 1",
+  },
 };
 
 /* ---------- colors ---------- */
