@@ -328,7 +328,7 @@ checkout.addEventListener("submit", async (e) => {
     const res = await fetch(`https://formsubmit.co/ajax/${SHOP.email}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(20000),
       body: JSON.stringify({
         _subject: `New decal order from ${c.name}`,
         _template: "table",
@@ -357,7 +357,9 @@ checkout.addEventListener("submit", async (e) => {
     // keep the cart, and give another way to get the order to Noah
     $("#summary").value = `${order}\nShipping: ${money(SHOP.shipping)}\nTotal: ${money(total() + SHOP.shipping)}\nName: ${c.name}\nPhone: ${reach}\nShip to: ${c.address}`;
     $("#summary").hidden = false;
-    status.innerHTML = `Your order did not send. Try again, or email the text below to <a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>.`;
+    // a ready-written email from the customer's own app works even when FormSubmit is down
+    const mail = `mailto:${SHOP.email}?subject=${encodeURIComponent("Decal order from " + c.name)}&body=${encodeURIComponent($("#summary").value)}`;
+    status.innerHTML = `Our order form is not responding. Your cart is saved. Tap below to email your order instead, then press Send in your email app.<a class="btn btn-wide" href="${esc(mail)}">Email my order</a>`;
   } finally {
     sendButton.disabled = false;
     sendButton.textContent = "Send my order";

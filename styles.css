@@ -285,3 +285,4 @@ details p { margin: 0; padding: 14px 16px 18px; border-top: var(--line); }
 .products { grid-template-columns: 1fr; }
 @media (min-width: 620px) { .products { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1060px) { .products { grid-template-columns: repeat(4, 1fr); } }
+#status .btn { margin-top: 12px; }
