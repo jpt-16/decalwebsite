@@ -33,6 +33,18 @@ const PRODUCTS = {
     numberY: 241, numberSize: 84,
     photo: "assets/lbx-fender.webp", size: [908, 861], photoAlt: "Black LBX rear fender decal reading Design your own",
   },
+  canes: {
+    name: "Canes decal", sport: true,
+    photo: "assets/sport-canes.webp", size: [908, 735], photoAlt: "Black decal with an orange and green U, Canes lettering and a number 6",
+  },
+  bills: {
+    name: "Bills decal", sport: true,
+    photo: "assets/sport-bills.webp", size: [908, 738], photoAlt: "Black decal with two buffalo logos, BILLS lettering and a number 1",
+  },
+  vikings: {
+    name: "Vikings decal", sport: true,
+    photo: "assets/sport-vikings.webp", size: [908, 735], photoAlt: "Black decal with two Vikings heads, SKOL lettering and a number 18",
+  },
 };
 
 /* ---------- colors ---------- */
@@ -55,6 +67,8 @@ function toColor(text) {
 let uid = 0;
 function plateSVG(key, o) {
   const p = PRODUCTS[key], id = "pl" + uid++;
+  // sports decals are finished artwork, so the preview is the design itself
+  if (p.sport) return `<img src="${p.photo}" alt="${p.photoAlt}" width="${p.size[0]}" height="${p.size[1]}">`;
   const base = toColor(o.base || "") || NAMED.black;
   const ink = toColor(o.ink || "") || NAMED.white;
   const number = o.number || "27";
@@ -83,13 +97,15 @@ function plateSVG(key, o) {
 }
 
 /* ---------- catalog ---------- */
-$("#products").innerHTML = Object.entries(PRODUCTS).map(([key, p]) => `
+const card = ([key, p]) => `
   <li><a href="#plate-${key}">
     <span class="art"><img src="${p.photo}" alt="${p.photoAlt}" width="${p.size[0]}" height="${p.size[1]}"></span>
-    <span class="kind">Custom decal</span>
+    <span class="kind">${p.sport ? "Sports decal" : "Custom decal"}</span>
     <span class="title">${p.name}</span>
-    <span class="row"><span class="cost">${money(SHOP.prices[key])}</span><span class="go">Customize &rarr;</span></span>
-  </a></li>`).join("");
+    <span class="row"><span class="cost">${money(SHOP.prices[key])}</span><span class="go">${p.sport ? "Choose" : "Customize"} &rarr;</span></span>
+  </a></li>`;
+$("#products").innerHTML = Object.entries(PRODUCTS).filter(([, p]) => !p.sport).map(card).join("");
+$("#sports").innerHTML = Object.entries(PRODUCTS).filter(([, p]) => p.sport).map(card).join("");
 const contacts = [
   SHOP.phone && `<a href="sms:${esc(SHOP.phone)}">Text ${esc(SHOP.phone)}</a>`,
   SHOP.email && `<a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>`,
@@ -105,10 +121,11 @@ const values = () => Object.fromEntries(new FormData(form));
 function draw() {
   const v = values();
   $("#preview").innerHTML = plateSVG(current, v);
-  $("#hint").hidden = v.laminate === "Clear";
+  const sport = Boolean(PRODUCTS[current].sport);
+  $("#hint").hidden = sport || v.laminate === "Clear";
   $("#p-price").textContent = money(unitPrice({ product: current, laminate: v.laminate }));
   for (const [field, noteId] of [["base", "#m-base"], ["ink", "#m-ink"]]) {
-    const unknown = v[field].trim().length > 2 && !toColor(v[field]);
+    const unknown = !sport && v[field].trim().length > 2 && !toColor(v[field]);
     $(noteId).hidden = !unknown;
     $(noteId).textContent = unknown ? `The preview can't show "${v[field].trim()}". Your order will still say it, and Noah will match it.` : "";
   }
@@ -141,10 +158,11 @@ form.addEventListener("input", (e) => {
 });
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  const bad = [...form.querySelectorAll("[required]")].filter((i) => !mark(i));
-  if (!checkLogos(true)) bad.push(logoBox);
+  const bad = [...form.querySelectorAll("[required]")].filter((i) => !i.matches(":disabled") && !mark(i));
+  const sport = PRODUCTS[current].sport;
+  if (!sport && !checkLogos(true)) bad.push(logoBox);
   if (bad.length) return bad[0].focus();
-  cart.push({ ...values(), logo: onSheet(logoBox.value).join(", "), product: current, qty: 1 });
+  cart.push({ ...values(), ...(!sport && { logo: onSheet(logoBox.value).join(", ") }), product: current, qty: 1 });
   save();
   openCart();
 });
@@ -225,6 +243,11 @@ function route() {
       current = key;
       form.reset();
       form.querySelectorAll("[aria-invalid]").forEach((i) => i.removeAttribute("aria-invalid"));
+      // sports decals only ask for the fit and the laminate
+      const sport = Boolean(PRODUCTS[key].sport);
+      for (const [id, on] of [["#custom-fields", !sport], ["#fit-fields", sport]]) { $(id).hidden = $(id).disabled = !on; }
+      $("#h-notes").hidden = sport;
+      $("#f-notes").placeholder = sport ? "" : "Tell me where you want the logos";
     }
     $("#p-name").textContent = PRODUCTS[key].name;
     document.title = `${PRODUCTS[key].name} | ${SHOP.name}`;
@@ -249,7 +272,8 @@ try {
 const unitPrice = (i) => SHOP.prices[i.product] + (i.laminate === "Clear" ? 0 : SHOP.holographicExtra);
 const total = () => cart.reduce((sum, i) => sum + unitPrice(i) * i.qty, 0);
 const describe = (i) => [
-  `Number ${i.number}`, `${i.base} base`, `${i.ink} number`, `${i.laminate} laminate`,
+  ...(PRODUCTS[i.product].sport ? [`Fits ${i.fit}`] : [`Number ${i.number}`, `${i.base} base`, `${i.ink} number`]),
+  `${i.laminate} laminate`,
   i.logo && `Logos: ${i.logo}`, i.notes && `Note: ${i.notes}`,
 ].filter(Boolean).join(", ");
 

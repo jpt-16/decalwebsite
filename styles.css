@@ -286,3 +286,10 @@ details p { margin: 0; padding: 14px 16px 18px; border-top: var(--line); }
 @media (min-width: 620px) { .products { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1060px) { .products { grid-template-columns: repeat(4, 1fr); } }
 #status .btn { margin-top: 12px; }
+#custom-fields, #fit-fields { min-width: 0; margin: 0; }
+#fit-fields { margin-top: 12px; }
+.sports { padding-bottom: clamp(56px, 8vw, 96px); }
+@media (min-width: 1060px) { #sports { grid-template-columns: repeat(3, 1fr); } }
+#sports .art { padding: 20px; }
+.preview img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.thumb img { width: 100%; height: auto; }

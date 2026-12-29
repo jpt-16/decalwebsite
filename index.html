@@ -113,6 +113,11 @@
         <ul class="products" id="products"></ul>
       </section>
 
+      <section class="wrap sports" aria-labelledby="sports-h">
+        <h2 id="sports-h">Sports decals</h2>
+        <ul class="products" id="sports"></ul>
+      </section>
+
       <section class="fits" aria-labelledby="fits-h">
         <h2 id="fits-h">Bikes we fit</h2>
         <div class="fits-run" aria-hidden="true"><div><span>Sur-Ron Ultra Bee</span><span>ODI</span><span>MotoCutz</span><span>LBX rear fender</span><span>Sur-Ron Ultra Bee</span><span>ODI</span><span>MotoCutz</span><span>LBX rear fender</span><span>Sur-Ron Ultra Bee</span><span>ODI</span><span>MotoCutz</span><span>LBX rear fender</span></div><div><span>Sur-Ron Ultra Bee</span><span>ODI</span><span>MotoCutz</span><span>LBX rear fender</span><span>Sur-Ron Ultra Bee</span><span>ODI</span><span>MotoCutz</span><span>LBX rear fender</span><span>Sur-Ron Ultra Bee</span><span>ODI</span><span>MotoCutz</span><span>LBX rear fender</span></div></div>
@@ -163,6 +168,15 @@
           <h1 id="p-name" tabindex="-1"></h1>
           <p class="price" id="p-price"></p>
 
+          <fieldset id="fit-fields" hidden disabled>
+            <legend>Which does it need to fit?</legend>
+            <div class="seg">
+              <label><input type="radio" name="fit" value="ODI" checked><span>ODI</span></label>
+              <label><input type="radio" name="fit" value="MotoCutz"><span>MotoCutz</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset id="custom-fields">
           <label for="f-number">Your number</label>
           <input id="f-number" name="number" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="27" required aria-describedby="e-number">
           <p class="err" id="e-number">Enter a number, up to 3 digits.</p>
@@ -188,6 +202,7 @@
           <div class="chips" data-for="f-ink"></div>
           <p class="note" id="m-ink" role="status" hidden></p>
           <p class="err" id="e-ink">Type a number color or tap one.</p>
+          </fieldset>
 
           <fieldset>
             <legend>Laminate</legend>
@@ -213,7 +228,7 @@
       <p>Handmade e-bike decals.</p>
     </div>
     <p id="contact-ways">Email noahswillner@icloud.com</p>
-    <p class="legal">Not affiliated with Sur-Ron, ODI, MotoCutz or LBX; their names describe what a decal fits. <a href="privacy.html">Privacy policy</a> <a href="terms.html">Terms of use</a> <a href="accessibility.html">Accessibility</a></p>
+    <p class="legal">Not affiliated with Sur-Ron, ODI, MotoCutz or LBX; their names describe what a decal fits. Not affiliated with or endorsed by any team, league or school. <a href="privacy.html">Privacy policy</a> <a href="terms.html">Terms of use</a> <a href="accessibility.html">Accessibility</a></p>
   </footer>
 
   <dialog id="cart" closedby="any" aria-labelledby="cart-h">
