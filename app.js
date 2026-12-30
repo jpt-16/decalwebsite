@@ -33,6 +33,10 @@ const PRODUCTS = {
     numberY: 241, numberSize: 84,
     photo: "assets/lbx-fender.webp", size: [908, 861], photoAlt: "Black LBX rear fender decal reading Design your own",
   },
+  frontnumber: {
+    name: "Front number decal", logosOnly: true, maxLogos: 3,
+    photo: "assets/front-number.webp", size: [920, 910], photoAlt: "Black vented front plate with blue bolts and a silver number 1 decal",
+  },
   canes: {
     name: "Canes decal", sport: true,
     photo: "assets/sport-canes.webp", size: [908, 735], photoAlt: "Black decal with an orange and green U, Canes lettering and a number 6",
@@ -72,7 +76,7 @@ let uid = 0;
 function plateSVG(key, o) {
   const p = PRODUCTS[key], id = "pl" + uid++;
   // sports decals are finished artwork, so the preview is the design itself
-  if (p.sport) return `<img src="${p.photo}" alt="${p.photoAlt}" width="${p.size[0]}" height="${p.size[1]}">`;
+  if (p.sport || p.logosOnly) return `<img src="${p.photo}" alt="${p.photoAlt}" width="${p.size[0]}" height="${p.size[1]}">`;
   const base = toColor(o.base || "") || NAMED.black;
   const ink = toColor(o.ink || "") || NAMED.white;
   const number = o.number || "27";
@@ -125,11 +129,11 @@ const values = () => Object.fromEntries(new FormData(form));
 function draw() {
   const v = values();
   $("#preview").innerHTML = plateSVG(current, v);
-  const sport = Boolean(PRODUCTS[current].sport);
-  $("#hint").hidden = sport || v.laminate === "Clear";
-  $("#p-price").textContent = money(unitPrice({ product: current, laminate: v.laminate }));
+  const fixed = Boolean(PRODUCTS[current].sport || PRODUCTS[current].logosOnly);
+  $("#hint").hidden = fixed || v.laminate === "Clear";
+  $("#p-price").textContent = money(unitPrice({ product: current, laminate: v.laminate, plate: v.plate }));
   for (const [field, noteId] of [["base", "#m-base"], ["ink", "#m-ink"]]) {
-    const unknown = !sport && v[field].trim().length > 2 && !toColor(v[field]);
+    const unknown = !fixed && v[field].trim().length > 2 && !toColor(v[field]);
     $(noteId).hidden = !unknown;
     $(noteId).textContent = unknown ? `The preview can't show "${v[field].trim()}". Your order will still say it, and Noah will match it.` : "";
   }
@@ -173,7 +177,7 @@ form.addEventListener("submit", (e) => {
 
 /* logo options from Noah's sheet: tapping a name adds it to the logo box, tapping again removes it */
 const LOGOS = ["Thrill Seekers", "Guts", "TG Built", "Fox", "Monster Energy", "Red Bull", "Alpinestars", "Luna Cycle", "Sur-Ron", "Talaria", "Super73", "EBMX", "EBOX", "Charged Cycle Works", "Rippin Moto", "Frost Customs", "Prickly", "PK!", "TDE", "KKE", "ALR", "SMX", "W9", "4LI", "Milk Racing", "dbk", "FA", "Aspire", "Flow", "EXT", "KYB", "King Shocks", "TRP", "Magura", "Shimano", "Deity", "ProTaper", "FMF", "Dunlop", "Fasthouse", "FIH", "Trimm Supply", "Unmanageable", "Enjoy", "Stussy", "Vans", "Nike", "Louis Vuitton", "Gatorade", "Hooters", "VP Racing", "Raising Cane's", "Chick-fil-A", "McDonald's", "In-N-Out", "Chipotle", "Fortnite"].sort((a, b) => a.localeCompare(b));
-const MAX_LOGOS = 5;
+const maxLogos = (key = current) => PRODUCTS[key]?.maxLogos || 5;
 const logoBox = $("#f-logo"), logoNames = $("#logo-names");
 const plain = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 // every name on the sheet, plus the other ways people tend to type some of them
@@ -184,7 +188,7 @@ Object.entries({
 }).forEach(([name, others]) => others.forEach((o) => KNOWN.set(plain(o), name)));
 const chosenLogos = () => logoBox.value.split(",").map((s) => s.trim()).filter(Boolean);
 const findLogo = (s) => KNOWN.get(plain(s));
-const onSheet = (text) => [...new Set(text.split(",").map(findLogo).filter(Boolean))].slice(0, MAX_LOGOS);
+const onSheet = (text, key) => [...new Set(text.split(",").map(findLogo).filter(Boolean))].slice(0, maxLogos(key));
 
 function logoError(message) {
   logoBox.setAttribute("aria-invalid", String(Boolean(message)));
@@ -198,8 +202,8 @@ function checkLogos(finished) {
   if (typing && ![...KNOWN.keys()].some((k) => k.startsWith(plain(typing)))) missing.push(typing);
   const count = new Set(chosenLogos().map((s) => findLogo(s) || s)).size;
   logoError(missing.length ? `Logo not available: ${missing.join(", ")}`
-    : count > MAX_LOGOS ? `You can pick up to ${MAX_LOGOS} logos.` : "");
-  return !missing.length && count <= MAX_LOGOS;
+    : count > maxLogos() ? `You can pick up to ${maxLogos()} logos.` : "");
+  return !missing.length && count <= maxLogos();
 }
 function markLogos() {
   const chosen = chosenLogos().map(findLogo);
@@ -212,7 +216,7 @@ logoNames.addEventListener("click", (e) => {
   const list = chosenLogos();
   const at = list.findIndex((s) => findLogo(s) === name);
   if (at > -1) list.splice(at, 1);
-  else if (list.length >= MAX_LOGOS) return logoError(`You can pick up to ${MAX_LOGOS} logos.`);
+  else if (list.length >= maxLogos()) return logoError(`You can pick up to ${maxLogos()} logos.`);
   else list.push(name);
   logoBox.value = list.join(", ");
   checkLogos(true);
@@ -250,6 +254,9 @@ function route() {
       // sports decals only ask for the fit and the laminate
       const sport = Boolean(PRODUCTS[key].sport);
       for (const [id, on] of [["#custom-fields", !sport], ["#fit-fields", sport]]) { $(id).hidden = $(id).disabled = !on; }
+      const logosOnly = Boolean(PRODUCTS[key].logosOnly);
+      for (const [id, on] of [["#number-fields", !logosOnly], ["#color-fields", !logosOnly], ["#plate-choice", logosOnly]]) { $(id).hidden = $(id).disabled = !on; }
+      $("#logo-limit").textContent = maxLogos();
       $("#h-notes").hidden = sport;
       $("#f-notes").placeholder = sport ? "" : "Tell me where you want the logos";
     }
@@ -270,13 +277,13 @@ const dialog = $("#cart");
 let cart = [];
 try {
   const stored = JSON.parse(localStorage.getItem("cart"));
-  if (Array.isArray(stored)) cart = stored.filter((i) => Object.hasOwn(PRODUCTS, i?.product)).map((i) => ({ ...i, logo: onSheet(String(i.logo || "")).join(", ") }));
+  if (Array.isArray(stored)) cart = stored.filter((i) => Object.hasOwn(PRODUCTS, i?.product)).map((i) => ({ ...i, logo: onSheet(String(i.logo || ""), i.product).join(", ") }));
 } catch { /* storage blocked or corrupt: start empty */ }
 
-const unitPrice = (i) => SHOP.prices[i.product] + (i.laminate === "Clear" ? 0 : SHOP.holographicExtra);
+const unitPrice = (i) => SHOP.prices[i.product] + (i.plate === "With vented plate" ? SHOP.ventedPlateExtra : 0) + (i.laminate === "Clear" ? 0 : SHOP.holographicExtra);
 const total = () => cart.reduce((sum, i) => sum + unitPrice(i) * i.qty, 0);
 const describe = (i) => [
-  ...(PRODUCTS[i.product].sport ? [`Fits ${i.fit}`] : [`Number ${i.number}`, `${i.base} base`, `${i.ink} number`]),
+  ...(PRODUCTS[i.product].sport ? [`Fits ${i.fit}`] : PRODUCTS[i.product].logosOnly ? [i.plate] : [`Number ${i.number}`, `${i.base} base`, `${i.ink} number`]),
   `${i.laminate} laminate`,
   i.logo && `Logos: ${i.logo}`, i.notes && `Note: ${i.notes}`,
 ].filter(Boolean).join(", ");

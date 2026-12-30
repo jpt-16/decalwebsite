@@ -76,7 +76,7 @@
       </section>
 
       <dl class="factbox" data-reveal="up">
-        <div><dt data-count="4">4</dt><dd>Decal styles</dd></div>
+        <div><dt data-count="5">5</dt><dd>Decal styles</dd></div>
         <div><dt data-count="2">2</dt><dd>Laminate choices</dd></div>
         <div><dt data-count="100%">100%</dt><dd>Made by Noah</dd></div>
         <div><dt data-count="$15">$15</dt><dd>Starting price</dd></div>
@@ -179,12 +179,22 @@
             </div>
           </fieldset>
 
+          <fieldset id="plate-choice" hidden disabled>
+            <legend>Vented plate</legend>
+            <div class="seg">
+              <label><input type="radio" name="plate" value="Decal only" checked><span>Decal only</span></label>
+              <label><input type="radio" name="plate" value="With vented plate"><span>With vented plate +$15</span></label>
+            </div>
+          </fieldset>
+
           <fieldset id="custom-fields">
+          <fieldset id="number-fields">
           <label for="f-number">Your number</label>
           <input id="f-number" name="number" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="27" required aria-describedby="e-number">
           <p class="err" id="e-number">Enter a number, up to 3 digits.</p>
+          </fieldset>
 
-          <label for="f-logo">Logos you want <small>Up to 5</small></label>
+          <label for="f-logo">Logos you want <small>Up to <span id="logo-limit">5</span></small></label>
           <input id="f-logo" name="logo" maxlength="300" autocomplete="off" placeholder="Click names below or type them" aria-describedby="e-logo h-logo">
           <p class="err" id="e-logo" role="alert"></p>
           <p class="note" id="h-logo">Open "See the logo options" and click the names to add them, or type them with commas between. They don't show in the preview.</p>
@@ -194,6 +204,7 @@
             <div class="logo-names" id="logo-names" role="group" aria-label="Logo options"></div>
           </details>
 
+          <fieldset id="color-fields">
           <label for="f-base">Base color</label>
           <input id="f-base" name="base" maxlength="30" autocomplete="off" placeholder="Type any color" required aria-describedby="m-base e-base">
           <div class="chips" data-for="f-base"></div>
@@ -205,6 +216,7 @@
           <div class="chips" data-for="f-ink"></div>
           <p class="note" id="m-ink" role="status" hidden></p>
           <p class="err" id="e-ink">Type a number color or tap one.</p>
+          </fieldset>
           </fieldset>
 
           <fieldset>
