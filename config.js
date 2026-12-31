@@ -15,4 +15,5 @@ window.SHOP = {
   ventedPlateExtra: 15,
   holographicExtra: 2,     // added to each decal with holographic laminate
   shipping: 5,             // one flat charge per order, US only
+  plateShipping: 7,        // used instead when the order includes a vented plate
 };

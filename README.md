@@ -22,7 +22,7 @@ if you add analytics, a form service or a checkout.
 ## Still needed from Noah
 
 - His logo sheet, and more photos of real decals (the plate previews are drawn mockups).
-- Whether holographic costs more. (Shipping is $5 per order, set in `config.js`.)
+- Whether holographic costs more. (Shipping is $5 per order, $7 with a vented plate, set in `config.js`.)
 - The real outline of each plate, to tighten up the previews (`PRODUCTS` in `app.js`).
 
 The home page layout and animations follow miamidesignz.com, in Miami Decals colors (`motion.js` runs the slideshow and scroll effects).

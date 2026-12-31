@@ -34,7 +34,7 @@ const PRODUCTS = {
     photo: "assets/lbx-fender.webp", size: [908, 861], photoAlt: "Black LBX rear fender decal reading Design your own",
   },
   frontnumber: {
-    name: "Front number decal", logosOnly: true, maxLogos: 3,
+    name: "Vented plate decal", logosOnly: true, maxLogos: 3,
     photo: "assets/front-number.webp", size: [920, 910], photoAlt: "Black vented front plate with blue bolts and a silver number 1 decal",
   },
   canes: {
@@ -255,7 +255,7 @@ function route() {
       const sport = Boolean(PRODUCTS[key].sport);
       for (const [id, on] of [["#custom-fields", !sport], ["#fit-fields", sport]]) { $(id).hidden = $(id).disabled = !on; }
       const logosOnly = Boolean(PRODUCTS[key].logosOnly);
-      for (const [id, on] of [["#number-fields", !logosOnly], ["#color-fields", !logosOnly], ["#plate-choice", logosOnly]]) { $(id).hidden = $(id).disabled = !on; }
+      for (const [id, on] of [["#number-fields", !logosOnly], ["#color-fields", !logosOnly], ["#plate-choice", logosOnly], ["#laminate-fields", !logosOnly]]) { $(id).hidden = $(id).disabled = !on; }
       $("#logo-limit").textContent = maxLogos();
       $("#h-notes").hidden = sport;
       $("#f-notes").placeholder = sport ? "" : "Tell me where you want the logos";
@@ -280,11 +280,12 @@ try {
   if (Array.isArray(stored)) cart = stored.filter((i) => Object.hasOwn(PRODUCTS, i?.product)).map((i) => ({ ...i, logo: onSheet(String(i.logo || ""), i.product).join(", ") }));
 } catch { /* storage blocked or corrupt: start empty */ }
 
-const unitPrice = (i) => SHOP.prices[i.product] + (i.plate === "With vented plate" ? SHOP.ventedPlateExtra : 0) + (i.laminate === "Clear" ? 0 : SHOP.holographicExtra);
+const unitPrice = (i) => SHOP.prices[i.product] + (i.plate === "With vented plate" ? SHOP.ventedPlateExtra : 0) + (i.laminate === "Holographic" ? SHOP.holographicExtra : 0);
 const total = () => cart.reduce((sum, i) => sum + unitPrice(i) * i.qty, 0);
+const shipping = () => (cart.some((i) => i.plate === "With vented plate") ? SHOP.plateShipping : SHOP.shipping);
 const describe = (i) => [
   ...(PRODUCTS[i.product].sport ? [`Fits ${i.fit}`] : PRODUCTS[i.product].logosOnly ? [i.plate] : [`Number ${i.number}`, `${i.base} base`, `${i.ink} number`]),
-  `${i.laminate} laminate`,
+  i.laminate && `${i.laminate} laminate`,
   i.logo && `Logos: ${i.logo}`, i.notes && `Note: ${i.notes}`,
 ].filter(Boolean).join(", ");
 
@@ -299,8 +300,8 @@ function render() {
   $("#empty").hidden = cart.length > 0;
   $("#checkout").hidden = cart.length === 0;
   $("#subtotal").textContent = money(total());
-  $("#shipping").textContent = money(SHOP.shipping);
-  $("#total").textContent = money(total() + SHOP.shipping);
+  $("#shipping").textContent = money(shipping());
+  $("#total").textContent = money(total() + shipping());
   $("#lines").innerHTML = cart.map((i, n) => `
     <li>
       <span class="thumb">${plateSVG(i.product, i)}</span>
@@ -375,8 +376,8 @@ checkout.addEventListener("submit", async (e) => {
         "US address": "Confirmed by customer",
         Order: order,
         Subtotal: money(total()),
-        Shipping: money(SHOP.shipping),
-        Total: money(total() + SHOP.shipping),
+        Shipping: money(shipping()),
+        Total: money(total() + shipping()),
       }),
     });
     const data = await res.json();
@@ -390,7 +391,7 @@ checkout.addEventListener("submit", async (e) => {
     $("#done").focus();
   } catch {
     // keep the cart, and give another way to get the order to Noah
-    $("#summary").value = `${order}\nShipping: ${money(SHOP.shipping)}\nTotal: ${money(total() + SHOP.shipping)}\nName: ${c.name}\nPhone: ${reach}\nShip to: ${c.address}`;
+    $("#summary").value = `${order}\nShipping: ${money(shipping())}\nTotal: ${money(total() + shipping())}\nName: ${c.name}\nPhone: ${reach}\nShip to: ${c.address}`;
     $("#summary").hidden = false;
     // a ready-written email from the customer's own app works even when the form service is down
     const mail = `mailto:${SHOP.email}?subject=${encodeURIComponent("Decal order from " + c.name)}&body=${encodeURIComponent($("#summary").value)}`;
