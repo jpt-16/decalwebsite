@@ -318,6 +318,7 @@ details p { margin: 0; padding: 14px 16px 18px; border-top: var(--line); }
 .pop-body h2 { margin: 6px 0 12px; }
 .pop-body b { display: inline-block; padding: 2px 10px; border: 2px dashed #ffd600; border-radius: 6px; color: #ffd600; letter-spacing: .08em; }
 .pop-body .btn { margin-top: 10px; text-shadow: none; }
+.pop-fine { margin: 0; font-size: .85rem; }
 .pop-year { margin: 0; color: #ffd600; font-weight: 700; }
 .pop-close { position: absolute; top: 8px; right: 10px; width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
 #promo-pop :focus-visible { outline-color: #ffd600; }

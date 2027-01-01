@@ -286,7 +286,10 @@ const total = () => cart.reduce((sum, i) => sum + unitPrice(i) * i.qty, 0);
 const shipping = () => (cart.some((i) => i.plate === "With vented plate") ? SHOP.plateShipping : SHOP.shipping);
 let promoOn = false;
 try { promoOn = localStorage.getItem("promo") === SHOP.promo?.code; } catch { /* private mode */ }
-const discount = () => (promoOn && SHOP.promo ? Math.round(total() * SHOP.promo.percent) / 100 : 0);
+// the code never applies to the vented plate decal or the plate sold with it
+const EXCLUDED = "Does not apply to vented plates or vented plate decals.";
+const promoBase = () => cart.filter((i) => !PRODUCTS[i.product].logosOnly).reduce((sum, i) => sum + unitPrice(i) * i.qty, 0);
+const discount = () => (promoOn && SHOP.promo ? Math.round(promoBase() * SHOP.promo.percent) / 100 : 0);
 const grandTotal = () => total() - discount() + shipping();
 const describe = (i) => [
   ...(PRODUCTS[i.product].sport ? [`Fits ${i.fit}`] : PRODUCTS[i.product].logosOnly ? [i.plate] : [`Number ${i.number}`, `${i.base} base`, `${i.ink} number`]),
@@ -308,7 +311,8 @@ function render() {
   $("#shipping").textContent = money(shipping());
   $("#discount-row").hidden = !discount();
   $("#discount").textContent = discount() ? `−${money(discount())}` : "";
-  $("#promo-note").textContent = discount() ? `${SHOP.promo.code} applied: ${SHOP.promo.percent}% off your decals.` : "";
+  $("#promo-note").textContent = !promoOn || !SHOP.promo ? ""
+    : discount() ? `${SHOP.promo.code} applied: ${SHOP.promo.percent}% off. ${EXCLUDED}` : `${SHOP.promo.code} takes nothing off this cart. ${EXCLUDED}`;
   if (promoOn) $("#c-promo").value = SHOP.promo.code;
   $("#total").textContent = money(grandTotal());
   $("#lines").innerHTML = cart.map((i, n) => `
