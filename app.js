@@ -284,6 +284,10 @@ try {
 const unitPrice = (i) => SHOP.prices[i.product] + (i.plate === "With vented plate" ? SHOP.ventedPlateExtra : 0) + (i.laminate === "Holographic" ? SHOP.holographicExtra : 0);
 const total = () => cart.reduce((sum, i) => sum + unitPrice(i) * i.qty, 0);
 const shipping = () => (cart.some((i) => i.plate === "With vented plate") ? SHOP.plateShipping : SHOP.shipping);
+let promoOn = false;
+try { promoOn = localStorage.getItem("promo") === SHOP.promo?.code; } catch { /* private mode */ }
+const discount = () => (promoOn && SHOP.promo ? Math.round(total() * SHOP.promo.percent) / 100 : 0);
+const grandTotal = () => total() - discount() + shipping();
 const describe = (i) => [
   ...(PRODUCTS[i.product].sport ? [`Fits ${i.fit}`] : PRODUCTS[i.product].logosOnly ? [i.plate] : [`Number ${i.number}`, `${i.base} base`, `${i.ink} number`]),
   i.laminate && `${i.laminate} laminate`,
@@ -302,7 +306,11 @@ function render() {
   $("#checkout").hidden = cart.length === 0;
   $("#subtotal").textContent = money(total());
   $("#shipping").textContent = money(shipping());
-  $("#total").textContent = money(total() + shipping());
+  $("#discount-row").hidden = !discount();
+  $("#discount").textContent = discount() ? `−${money(discount())}` : "";
+  $("#promo-note").textContent = discount() ? `${SHOP.promo.code} applied: ${SHOP.promo.percent}% off your decals.` : "";
+  if (promoOn) $("#c-promo").value = SHOP.promo.code;
+  $("#total").textContent = money(grandTotal());
   $("#lines").innerHTML = cart.map((i, n) => `
     <li>
       <span class="thumb">${plateSVG(i.product, i)}</span>
@@ -347,6 +355,22 @@ const checkout = $("#checkout"), contact = $("#c-contact"), sendButton = $("#sen
 const isPhone = (v) => /^[\d\s()+.-]+$/.test(v) && v.replace(/\D/g, "").length >= 10;
 contact.addEventListener("input", () => contact.removeAttribute("aria-invalid"));
 
+const promoBox = $("#c-promo");
+function setPromo(on) {
+  promoOn = on;
+  try { on ? localStorage.setItem("promo", SHOP.promo.code) : localStorage.removeItem("promo"); } catch { /* private mode */ }
+  render();
+}
+function applyPromo() {
+  const typed = promoBox.value.trim().toUpperCase();
+  const good = Boolean(typed) && typed === SHOP.promo?.code;
+  setPromo(good);
+  if (typed && !good) $("#promo-note").textContent = "That code is not valid.";
+}
+$("#apply-promo").addEventListener("click", applyPromo);
+// Enter in the code box applies the code; it must not send the order
+promoBox.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyPromo(); } });
+
 checkout.addEventListener("submit", async (e) => {
   e.preventDefault();
   const c = Object.fromEntries(new FormData(checkout));
@@ -355,6 +379,7 @@ checkout.addEventListener("submit", async (e) => {
     contact.setAttribute("aria-invalid", "true");
     return contact.focus();
   }
+  if (promoBox.value.trim()) applyPromo();
   const order = cart.map((i) => `${i.qty} x ${PRODUCTS[i.product].name} (${money(unitPrice(i))} each): ${describe(i)}`).join("\n");
   const status = $("#status");
   status.textContent = "";
@@ -377,22 +402,24 @@ checkout.addEventListener("submit", async (e) => {
         "US address": "Confirmed by customer",
         Order: order,
         Subtotal: money(total()),
+        ...(discount() && { Promo: `${SHOP.promo.code} (−${money(discount())})` }),
         Shipping: money(shipping()),
-        Total: money(total() + shipping()),
+        Total: money(grandTotal()),
       }),
     });
     const data = await res.json();
     if (!res.ok || data.success !== true) throw new Error(data.message);
     cart = [];
-    save();
     checkout.reset();
+    setPromo(false);
+    save();
     $("#empty").hidden = true;
     $("#done").hidden = false;
     $("#done").textContent = `Order sent. Noah will contact you at ${reach} about payment.`;
     $("#done").focus();
   } catch {
     // keep the cart, and give another way to get the order to Noah
-    $("#summary").value = `${order}\nShipping: ${money(shipping())}\nTotal: ${money(total() + shipping())}\nName: ${c.name}\nPhone: ${reach}\nShip to: ${c.address}`;
+    $("#summary").value = `${order}${discount() ? `\nPromo ${SHOP.promo.code}: −${money(discount())}` : ""}\nShipping: ${money(shipping())}\nTotal: ${money(grandTotal())}\nName: ${c.name}\nPhone: ${reach}\nShip to: ${c.address}`;
     $("#summary").hidden = false;
     // a ready-written email from the customer's own app works even when the form service is down
     const mail = `mailto:${SHOP.email}?subject=${encodeURIComponent("Decal order from " + c.name)}&body=${encodeURIComponent($("#summary").value)}`;

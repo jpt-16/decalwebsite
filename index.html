@@ -266,8 +266,15 @@
       <ul id="lines"></ul>
       <form id="checkout" hidden>
         <p class="row-sum">Subtotal <span id="subtotal"></span></p>
+        <p class="row-sum" id="discount-row" hidden>Promo <span id="discount"></span></p>
         <p class="row-sum">Shipping (US only) <span id="shipping"></span></p>
         <p class="total">Total <b id="total"></b></p>
+        <label for="c-promo">Promo code <small>Optional</small></label>
+        <div class="promo">
+          <input id="c-promo" name="promo" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button type="button" class="btn" id="apply-promo">Apply</button>
+        </div>
+        <p class="note" id="promo-note" role="status"></p>
         <p class="fine">You don't pay here. Send your order and Noah will contact you about payment.</p>
         <label for="c-name">Name</label>
         <input id="c-name" name="name" autocomplete="name" required maxlength="80">

@@ -13,6 +13,7 @@ window.SHOP = {
   reviews: [],
 
   ventedPlateExtra: 15,
+  promo: { code: "NEWYEAR20", percent: 20 }, // off decals, not shipping; delete this line to end the sale
   holographicExtra: 2,     // added to each decal with holographic laminate
   shipping: 5,             // one flat charge per order, US only
   plateShipping: 7,        // used instead when the order includes a vented plate
