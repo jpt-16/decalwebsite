@@ -256,6 +256,17 @@
     <p class="legal">Not affiliated with Sur-Ron, ODI, MotoCutz or LBX; their names describe what a decal fits. Not affiliated with or endorsed by any team, league or school. <a href="privacy.html">Privacy policy</a> <a href="terms.html">Terms of use</a> <a href="accessibility.html">Accessibility</a></p>
   </footer>
 
+  <dialog id="promo-pop" closedby="any" aria-labelledby="pop-h">
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <div class="pop-body">
+      <button type="button" class="pop-close" id="pop-close" aria-label="Close">&times;</button>
+      <p class="pop-year">Happy New Year</p>
+      <h2 id="pop-h"><span id="pop-percent"></span>% off your decals</h2>
+      <p>Use code <b id="pop-code"></b> at checkout.</p>
+      <button type="button" class="btn btn-wide" id="pop-use" autofocus>Apply it to my cart</button>
+    </div>
+  </dialog>
+
   <dialog id="cart" closedby="any" aria-labelledby="cart-h">
     <div class="drawer-head">
       <h2 id="cart-h">Your cart</h2>

@@ -438,3 +438,48 @@ if (SHOP.reviews?.length) {
 
 render();
 route();
+
+/* ---------- sale popup ---------- */
+const pop = $("#promo-pop");
+// a few seconds of bursts on a canvas behind the popup text, then it stops on its own
+function fireworks(canvas) {
+  const ctx = canvas.getContext("2d"), w = (canvas.width = canvas.clientWidth), h = (canvas.height = canvas.clientHeight);
+  const colors = ["#ffd600", "#ff4fd8", "#4cc3ff", "#4dffb8", "#ff6a00"];
+  let bits = [], start, last = -1000;
+  requestAnimationFrame(function frame(now) {
+    start ??= now;
+    if (!pop.open) return;
+    if (now - start < 3600 && now - last > 420) {
+      last = now;
+      const x = w * (0.12 + Math.random() * 0.76), y = h * (0.08 + Math.random() * 0.5), color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 44; i++) {
+        const a = (i / 44) * Math.PI * 2, v = 1 + Math.random() * 2.4;
+        bits.push({ x, y, dx: Math.cos(a) * v, dy: Math.sin(a) * v, life: 1, color });
+      }
+    }
+    ctx.clearRect(0, 0, w, h);
+    bits = bits.filter((b) => b.life > 0);
+    for (const b of bits) {
+      b.x += b.dx; b.y += b.dy; b.dy += 0.035; b.life -= 0.016;
+      ctx.globalAlpha = Math.max(0, b.life);
+      ctx.fillStyle = b.color;
+      ctx.beginPath(); ctx.arc(b.x, b.y, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    if (bits.length || now - start < 3600) requestAnimationFrame(frame);
+  });
+}
+let seen = false;
+try { seen = sessionStorage.getItem("promoSeen") === "1"; } catch { /* private mode */ }
+// once per visit, and not to someone who already has the code applied
+if (SHOP.promo && !seen && !promoOn) {
+  $("#pop-percent").textContent = SHOP.promo.percent;
+  $("#pop-code").textContent = SHOP.promo.code;
+  pop.showModal();
+  try { sessionStorage.setItem("promoSeen", "1"); } catch { /* private mode */ }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) fireworks($("#fireworks"));
+}
+$("#pop-close").addEventListener("click", () => pop.close());
+$("#pop-use").addEventListener("click", () => { setPromo(true); pop.close(); });
+if (!("closedBy" in HTMLDialogElement.prototype)) {
+  pop.addEventListener("click", (e) => { if (e.target === pop) pop.close(); });
+}
